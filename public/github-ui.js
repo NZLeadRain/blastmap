@@ -49,6 +49,7 @@ function render(){
   if(st.busy)h+=`<p class="tip" role="status">${esc(st.busy)}\u2026</p>`;
   body.innerHTML=h;
   wire();
+  chip();
 }
 
 function wire(){
@@ -90,12 +91,34 @@ async function doSave(name,opts){
     const md=G.findingsMarkdown(E,B.design,name,APP,today());
     const r=await G.save(st.repo,name,json,md,opts);
     st.conflict=null;st.newName='';
-    set({busy:'',msg:r.unchanged?'No changes to save.':`Saved ${name} to ${st.repo}.`+(r.findingsError?` The findings file could not be updated: ${r.findingsError}`:'')});
+    const m=r.unchanged?'No changes to save.':`Saved ${name} to ${st.repo}.`+(r.findingsError?` The findings file could not be updated: ${r.findingsError}`:'');
+    set({busy:'',msg:m});
     loadDesigns();
+    return {ok:true,msg:m};
   }catch(e){
-    if(e.kind==='conflict')return set({busy:'',conflict:{name},err:''});
-    fail(e);
+    if(e.kind==='conflict')set({busy:'',conflict:{name},err:''});
+    else fail(e);
+    return {ok:false};
   }
+}
+
+// Save > Save to GitHub, and Ctrl+S. With a linked design and a live sign-in this saves straight
+// away and says so in the status bar; anything that needs a decision opens the panel.
+async function quickSave(){
+  const L=G.link();
+  if(!G.signedIn()||!L)return show(true);
+  B.flash('Saving to GitHub\u2026');
+  st.repo=L.repo;
+  const r=await doSave(L.name,{expectSha:L.sha});
+  if(r.ok)B.flash(r.msg);else show();
+}
+
+// The header button shows who is signed in.
+function chip(){
+  const b=$('#b-gh'),on=G.signedIn();
+  b.textContent=on&&st.me?st.me.login:'GitHub';
+  b.classList.toggle('on',on);
+  b.title=on?(st.me?`Signed in to GitHub as ${st.me.login}`:'Signed in to GitHub'):'Save and open designs in your own GitHub repository';
 }
 
 async function doOpen(name){
@@ -104,15 +127,37 @@ async function doOpen(name){
     const o=await G.open(st.repo,name);
     B.replace(o);
     st.conflict=null;
-    set({busy:'',msg:`Opened ${name}. Undo brings back what you had before.`});
+    set({busy:'',msg:`Opened ${name}. Ctrl+Z brings back what you had before.`});
   }catch(e){fail(e)}
 }
 
-function show(){P.hidden=false;render();if(G.signedIn()&&st.repos===null)loadRepos()}
-$('#b-gh').onclick=show;
+function show(focusName){
+  P.hidden=false;render();
+  if(G.signedIn()&&st.repos===null)loadRepos().then(()=>focusName&&$('#gh-name')?.focus());
+  else if(focusName)$('#gh-name')?.focus();
+}
+$('#b-gh').onclick=()=>show();
+$('#b-ghopen').onclick=()=>show();
+$('#b-ghsave').onclick=quickSave;
+$('#b-ghsaveas').onclick=()=>show(true);
+// Before the Save menu opens, name the linked design in its first item.
+$('#b-savemenu').addEventListener('menuopen',()=>{
+  const L=G.link(),linked=G.signedIn()&&L;
+  $('#b-ghsave').textContent=linked?`Save to GitHub (${L.name})`:'Save to GitHub\u2026';
+  $('#b-ghsaveas').hidden=!linked;
+});
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='s'){
+    e.preventDefault();
+    if(G.signedIn()&&G.link())quickSave();else globalThis.Menus.open('b-savemenu');
+  }
+});
 $('#gh-close').onclick=()=>{P.hidden=true;st.msg='';st.err=''};
 P.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();P.hidden=true}});
 P.addEventListener('click',e=>{if(e.target===P)P.hidden=true});
+
+chip();
+if(G.signedIn())G.user().then(u=>{st.me=u;chip()}).catch(()=>{});
 
 // Coming back from GitHub (sign-in or app install): finish up and reopen the panel.
 G.handleRedirect().then(r=>{

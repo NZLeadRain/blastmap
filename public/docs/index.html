@@ -56,9 +56,9 @@
 <section id="start">
 <h2>Getting started</h2>
 <ol class="steps">
-<li><b>Look at the sample.</b> A sample design opens the first time you visit. Click around it: every zone, arrow and firewall opens in the <b>Inspect</b> panel on the right. Press <b>Blank</b> to start your own design (Undo brings the sample back), or <b>Sample</b> to reload it.</li>
+<li><b>Look at the sample.</b> A sample design opens the first time you visit. Click around it: every zone, arrow and firewall opens in the <b>Inspect</b> panel on the right. Choose <b>Open → Blank canvas</b> to start your own design (<kbd>Ctrl</kbd> + <kbd>Z</kbd> brings the sample back), or <b>Open → Sample design</b> to reload it.</li>
 <li><b>Set up your tiers.</b> In the <b>Tiers</b> tab, list your trust levels from least trusted (top) to most restricted (bottom). Four tiers suit most networks: untrusted, DMZ, internal, restricted.</li>
-<li><b>Add zones.</b> <b>Add zone</b> creates one. Give it a role and a tier, or drag it into another band to change its trust.</li>
+<li><b>Add zones.</b> <b>+ Zone</b> creates one. Give it a role and a tier, or drag it into another band to change its trust.</li>
 <li><b>Add firewalls</b> and set which firewall enforces each zone.</li>
 <li><b>Draw flows.</b> Drag the round handle on a zone's right edge to another zone, or drag a service from the <b>Traffic</b> list onto a zone and then click the zone it goes to.</li>
 <li><b>Read the findings.</b> Red arrows fail a rule and amber ones warn. The <b>Findings</b> tab lists everything, worst first. Click a finding to jump to what it's about.</li>
@@ -184,9 +184,9 @@
 <h2>Saving, sharing and PDF</h2>
 <ul>
 <li><b>Your work saves automatically in this browser</b>, on this device. Clearing site data removes it, and other browsers and devices don't see it.</li>
-<li><b>Export</b> shows the design as JSON. Save it to a file to keep a copy, put it in version control, or send it to someone. <b>Import</b> loads JSON pasted into it. Designs from older versions are upgraded as they load.</li>
-<li><b>PDF</b> saves the current view as a diagram page, followed by the findings.</li>
-<li><b>Theme</b> switches between following your system, light and dark.</li>
+<li><b>Save</b> keeps a copy elsewhere: <b>Save to GitHub</b> (see <a href="#github">Saving to GitHub</a>), <b>Download design file</b> (a <code>.json</code> file you can keep, put in version control or send to someone), <b>Download PDF</b> (the current view as a diagram page, followed by the findings) or <b>Copy JSON</b>.</li>
+<li><b>Open</b> loads a design: from GitHub, from a file, or from JSON you paste in. It also has the <b>Sample design</b> and a <b>Blank canvas</b>. Opening replaces the current design; <kbd>Ctrl</kbd> + <kbd>Z</kbd> brings it back. Designs from older versions are upgraded as they load.</li>
+<li>The round button next to Help switches the <b>theme</b> between following your system, light and dark.</li>
 </ul>
 <p>Designs never leave your browser unless you export them or save them to GitHub. Everything the page needs, fonts included, comes from this site.</p>
 </section>
@@ -195,11 +195,11 @@
 <h2>Saving to GitHub</h2>
 <p>You can keep designs in a repository in your own GitHub account. Every save is a commit, so you get history, diffs and pull requests, and nobody but you and your collaborators can see them.</p>
 <ol>
-<li>Click <b>GitHub</b>, then <b>Sign in with GitHub</b>.</li>
+<li>Click <b>GitHub</b> at the top right, then <b>Sign in with GitHub</b>. Once you're signed in the button shows your GitHub username.</li>
 <li>If you have nowhere to save yet, the panel links to <b>create a private repository</b> (named <code>blastmap-designs</code> by default) and to <b>give <span data-app>Blastmap</span> access</b>. When GitHub asks, choose <i>Only select repositories</i> and pick that one.</li>
 <li>Back in the panel, pick the repository, give the design a name and click <b>Save</b>.</li>
 </ol>
-<p>Each design gets its own folder: <code>designs/&lt;name&gt;/design.json</code>, in the same format as Export, and <code>FINDINGS.md</code>, the findings when it was saved, so you can read them on GitHub without opening <span data-app>Blastmap</span>. Saving again updates both. <b>Open</b> loads a saved design in place of the current one; Undo brings back what you had.</p>
+<p>Each design gets its own folder: <code>designs/&lt;name&gt;/design.json</code>, in the same format as Export, and <code>FINDINGS.md</code>, the findings when it was saved, so you can read them on GitHub without opening <span data-app>Blastmap</span>. After that, <b>Save → Save to GitHub</b> or <kbd>Ctrl</kbd> + <kbd>S</kbd> saves straight to the same place, and updates both files. <b>Open → From GitHub</b> lists your saved designs; opening one replaces the current design, and <kbd>Ctrl</kbd> + <kbd>Z</kbd> brings back what you had.</p>
 <p>If someone else saved the same design after you opened it, <span data-app>Blastmap</span> doesn't overwrite their work. It asks whether to open their version or overwrite it with yours.</p>
 <h3>What <span data-app>Blastmap</span> can access</h3>
 <ul>
@@ -213,6 +213,7 @@
 <section id="keys">
 <h2>Keyboard</h2>
 <table class="keys">
+<tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>S</kbd></td><td>Save to GitHub, when the design is saved there already; otherwise opens the Save menu</td></tr>
 <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
 <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>, or <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Redo</td></tr>
 <tr><td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td><td>Delete the selected item</td></tr>

@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
@@ -59,7 +60,7 @@ ul{list-style:none;margin:0;padding:0}
 .rule i,.tip i{font-style:normal;font-weight:600;color:var(--ink)}
 h3.cat{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--cobt);margin:22px 0 2px;padding-top:12px;border-top:1px solid var(--line)}
 .sevkey{margin:8px 0 10px}.sevkey li{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--mute);padding:3px 0}.sevkey .pill{flex:none;min-width:58px;text-align:center}
-header .help{margin-left:auto;font:600 14px Inter,sans-serif;color:var(--cobt);text-decoration:none;padding:6px 4px}header .help:hover{text-decoration:underline}
+header .help{margin-left:4px;font:600 14px Inter,sans-serif;color:var(--cobt);text-decoration:none;padding:6px 4px}header .help:hover{text-decoration:underline}
 .stat{display:flex;gap:18px;margin:8px 0 4px}
 .stat div{font:700 28px/1 Inter,sans-serif;letter-spacing:-.02em}.stat small{display:block;font:13px Inter,sans-serif;color:var(--mute)}
 .ck{display:flex;gap:8px;align-items:center;margin:0;padding:5px 0;color:var(--ink);font-size:14px}
@@ -127,3 +128,16 @@ summary small{font-weight:400;color:var(--mute);margin-left:6px}
 .gh-list{list-style:none;padding:0;margin:0}
 .gh-box{border:1px solid var(--warn);border-radius:8px;padding:10px 12px;margin:12px 0;font-size:14px}.gh-box p{margin:0}
 #ghm a{color:var(--cobt)}
+
+/* Header: editing tools on the left, file, account and settings on the right */
+nav.file{margin-left:auto;align-items:center}
+.menu{position:relative}
+[aria-haspopup=menu]::after{content:'';display:inline-block;margin-left:7px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:2px;opacity:.7}
+.pop{position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-md);padding:6px;z-index:20;display:flex;flex-direction:column}
+.pop[hidden]{display:none}
+header .pop button{border:0;background:none;text-align:left;font-weight:500;min-height:34px;padding:0 10px;border-radius:6px;width:100%;white-space:nowrap}
+header .pop button:hover,header .pop button:focus-visible{background:var(--pale)}
+.pop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+header button.ico{width:36px;padding:0;display:inline-grid;place-items:center}
+.ico svg{width:18px;height:18px}
+#b-gh.on::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cobt);margin-right:7px;vertical-align:1px}
