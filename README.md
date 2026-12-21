@@ -29,7 +29,7 @@ The product name lives in one place, `brand.js`.
 | `public/docs/` | User guide. The rule reference, cross-reference and traffic tables are generated from `engine.js` |
 | `public/_headers`, `public/_redirects` | Security headers and redirects, applied by Cloudflare |
 | `wrangler.jsonc` (repo root) | Cloudflare Worker config: serves `public/` |
-| `.github/workflows/ci.yml` | Tests on every push and pull request; deploys `main` to Cloudflare |
+| `.github/workflows/ci.yml` | Tests on every push and pull request (deploys are done by Workers Builds) |
 | `tests/` (repo root) | Rule tests, fixtures and a headless-browser harness |
 
 ## Security
@@ -40,17 +40,15 @@ the browser (`localStorage`) and leave it only when you export them.
 
 ## Deploying
 
-Pushes to `main` run the tests, then deploy `public/` to Cloudflare Workers with
-[wrangler-action](https://github.com/cloudflare/wrangler-action). Pull requests only run the tests.
-The deploy job needs two secrets in the repository's `production` environment:
+The site is live at https://blastmap.carr.net.nz.
 
-| Secret | Value |
-|---|---|
-| `CLOUDFLARE_API_TOKEN` | A Cloudflare API token from the "Edit Cloudflare Workers" template, limited to one account |
-| `CLOUDFLARE_ACCOUNT_ID` | That account's ID |
+[Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) deploys
+`public/` on every push to `main`, using `wrangler.jsonc`. Its build command runs `npm test`, so a
+failing rule test stops a deploy. Pull requests get a preview URL on workers.dev.
 
-Without them the deploy job is skipped with a warning. Actions are pinned to commit SHAs;
-Dependabot proposes updates weekly.
+`main` is protected: changes arrive through pull requests, which must pass the **Test** check in
+`.github/workflows/ci.yml` (rule tests plus a headless-Chrome smoke test). No Cloudflare
+credentials are stored in GitHub. Actions are pinned to commit SHAs; Dependabot proposes updates weekly.
 
 ## Tests
 
