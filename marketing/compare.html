@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>compare</title><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1600px;height:900px;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;padding:44px 48px 40px;display:flex;flex-direction:column;gap:26px}
+header{display:flex;align-items:baseline;gap:14px}
+h1{font-size:40px;font-weight:800;letter-spacing:-.025em;margin:0}
+.stage{font:600 13px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--cobt);border:1.5px solid var(--cobt);border-radius:999px;padding:5px 10px;transform:translateY(-6px)}
+.tag{margin-left:auto;font-size:22px;color:var(--mute);font-weight:500}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:28px;min-height:0}
+section{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:16px;background:var(--cv);overflow:hidden;min-height:0}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1.5px solid var(--line)}
+h2{margin:0;font-size:26px;font-weight:700;letter-spacing:-.015em}h2 small{display:block;font-size:16px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:2px}
+.n{display:flex;gap:18px;font-variant-numeric:tabular-nums}.n div{text-align:center;font-size:40px;font-weight:800;line-height:1}.n small{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.f{color:var(--err)}.w{color:var(--warn)}.ok{color:light-dark(#12805c,#3ccf91)}
+.pic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px}
+.pic img{max-width:100%;max-height:100%;object-fit:contain}
+</style><script src="theme.js"></script></head><body>
+<header><h1>Blastmap</h1><span class="stage">Alpha</span><span class="tag">Map the flows. Check the segmentation.</span></header>
+<main>
+ <section><div class="top"><h2>Before<small>One flat network, one ISP router</small></h2><div class="n"><div class="f">7<small>fails</small></div><div class="w">3<small>warnings</small></div></div></div><div class="pic"><img id="a"></div></section>
+ <section><div class="top"><h2>After<small>Same office, segmented</small></h2><div class="n"><div class="ok">0<small>fails</small></div><div class="w">1<small>warning</small></div></div></div><div class="pic"><img id="b"></div></section>
+</main>
+<script src="compare.js"></script></body></html>
