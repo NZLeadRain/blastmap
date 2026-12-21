@@ -80,7 +80,9 @@ export async function handleApi(request, env) {
   // Only Blastmap's own pages may use this. Browsers always send Origin on POST.
   const origin = request.headers.get('Origin');
   if (!origin || !allowedOrigins(env).includes(origin)) return fail(403, 'forbidden_origin', 'This origin may not use the sign-in API.');
-  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) return fail(503, 'not_configured', 'GitHub sign-in is not configured on this server.');
+  // Name what is missing (never a value), so a half-configured deployment is easy to fix.
+  const missing = ['GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET'].filter(k => !env[k]);
+  if (missing.length) return fail(503, 'not_configured', `GitHub sign-in is not configured on this server (missing ${missing.join(', ')}).`);
 
   const [body, err] = await readJson(request);
   if (err) return err;
