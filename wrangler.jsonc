@@ -13,7 +13,9 @@
     { "pattern": "blastmap.carr.net.nz", "custom_domain": true }
   ],
   "workers_dev": false,
-  // Keep per-version preview URLs (on workers.dev) so pull requests can be checked before merging.
-  "preview_urls": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Workers Builds runs `wrangler preview` for branches other than main, which needs this block.
+  // Previews use the top-level settings; this site has no vars or bindings to override.
+  // Preview URLs are public, like the site itself.
+  "previews": {}
 }
