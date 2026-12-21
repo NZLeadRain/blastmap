@@ -1,10 +1,12 @@
 // Drives headless Chromium over the DevTools protocol.
 // node tests/browser.mjs <page-path> [fixture.json|-] [--sample] [--save out.json] [--js expr] [--shot out.png]
-// Prints the Findings tab as JSON lines. Needs the dev server on 127.0.0.1:8000.
+// Prints the Findings tab as JSON lines. Needs the dev server (npm run serve) on 127.0.0.1:8000.
+// Fails (exit 2) on page exceptions, console errors, CSP violations or any request that leaves the site.
+// CHROME picks the browser binary; CHROME_ARGS adds flags (CI uses --no-sandbox).
 import {spawn} from 'node:child_process';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 const [page,fixture]=process.argv.slice(2),arg=k=>{const i=process.argv.indexOf(k);return i>0?process.argv[i+1]:null};
-const BASE='http://127.0.0.1:8000',port=9300+Math.floor(Math.random()*500),prof=fs.mkdtempSync(path.join(os.tmpdir(),'chr-'));
-const ch=spawn(process.env.CHROME||'chromium',['--headless=new','--disable-gpu','--no-first-run',`--user-data-dir=${prof}`,`--remote-debugging-port=${port}`,'--window-size=1440,900','about:blank'],{stdio:'ignore'});
+const BASE=process.env.BASE||'http://127.0.0.1:8000',port=9300+Math.floor(Math.random()*500),prof=fs.mkdtempSync(path.join(os.tmpdir(),'chr-'));
+const ch=spawn(process.env.CHROME||'chromium',['--headless=new','--disable-gpu','--no-first-run',`--user-data-dir=${prof}`,`--remote-debugging-port=${port}`,'--window-size=1440,900',...(process.env.CHROME_ARGS||'').split(' ').filter(Boolean),'about:blank'],{stdio:'ignore'});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));const errors=[];
 try{
  let tabs;for(let i=0;i<60;i++){try{tabs=await(await fetch(`http://127.0.0.1:${port}/json`)).json();break}catch{await sleep(200)}}
@@ -12,12 +14,12 @@ try{
  let id=0;const pend={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id]){pend[m.id](m);delete pend[m.id]}
   if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);
   if(m.method==='Log.entryAdded'&&(m.params.entry.level==='error'||m.params.entry.source==='security'))errors.push('console: '+m.params.entry.text+(m.params.entry.url?' '+m.params.entry.url:''));
-  if(m.method==='Network.requestWillBeSent'){const u=m.params.request.url;if(!/^(https?:\/\/127\.0\.0\.1:8000\/|data:|blob:|about:)/.test(u))errors.push('external request: '+u)}};
+  if(m.method==='Network.requestWillBeSent'){const u=m.params.request.url;if(!u.startsWith(BASE+"/")&&!/^(data:|blob:|about:)/.test(u))errors.push('external request: '+u)}};
  const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
  const ev=async x=>{const r=(await send('Runtime.evaluate',{expression:x,awaitPromise:true,returnByValue:true})).result;if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description);return r.result.value};
  await send('Runtime.enable');await send('Log.enable');await send('Network.enable');
  const go=async u=>{await send('Page.navigate',{url:BASE+u});await sleep(1500)};
- await go('/tests/blank.html');
+ await go('/404.html');  // any same-origin page with an icon, to seed localStorage before the app loads
  if(fixture&&fixture!=='-')await ev(`localStorage.setItem('zonemap.v1',${JSON.stringify(fs.readFileSync(fixture,'utf8'))})`);
  await go(page);
  if(process.argv.includes('--sample')){await ev(`document.querySelector('#b-sam').click()`);await sleep(300)}
