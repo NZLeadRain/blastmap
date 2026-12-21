@@ -46,8 +46,10 @@ The site is live at https://blastmap.carr.net.nz.
 `public/` on every push to `main`, using `wrangler.jsonc`. Its build command runs `npm test`, so a
 failing rule test stops a deploy. Pull requests get a preview URL on workers.dev.
 
-`main` is protected: changes arrive through pull requests, which must pass the **Test** check in
-`.github/workflows/ci.yml` (rule tests plus a headless-Chrome smoke test). No Cloudflare
+`main` is protected: changes arrive through pull requests, which must pass the **Test** and
+**Trivy scan** checks in `.github/workflows/ci.yml` (rule tests, a headless-Chrome smoke test, and a
+Trivy scan for vulnerabilities, secrets and misconfigurations that fails on anything high or critical).
+Trivy is pinned to a known-good release and verified by checksum and Sigstore signature before it runs. No Cloudflare
 credentials are stored in GitHub. Actions are pinned to commit SHAs; Dependabot proposes updates weekly.
 
 ## Tests

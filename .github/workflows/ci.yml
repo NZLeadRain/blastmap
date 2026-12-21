@@ -1,4 +1,4 @@
-# Tests every push and pull request. Deployment is done by Cloudflare Workers Builds
+# Tests and scans every push and pull request. Deployment is done by Cloudflare Workers Builds
 # (see wrangler.jsonc); main is protected, so changes reach it only after these checks pass.
 name: CI
 
@@ -40,3 +40,42 @@ jobs:
           test "$(wc -l < findings.txt)" -gt 0
           node tests/browser.mjs /index.html tests/fixtures/coverage.json > /dev/null
           node tests/browser.mjs /docs/ - > /dev/null
+
+  scan:
+    name: Trivy scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # Pinned to a known-good release, well after the March 2026 supply-chain incident
+      # (GHSA-69fq-xp46-6x23). The binary is downloaded directly rather than through
+      # trivy-action, checked against this SHA-256, and its Sigstore signature is verified
+      # against Trivy's release workflow. To upgrade, change both values together.
+      TRIVY_VERSION: 0.76.2
+      TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Install Trivy (checksum and signature verified)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          f="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          base="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}"
+          curl -sSfL --retry 3 -o "$f" "$base/$f"
+          curl -sSfL --retry 3 -o "$f.sigstore.json" "$base/$f.sigstore.json"
+          echo "${TRIVY_SHA256}  $f" | sha256sum -c -
+          cosign verify-blob "$f" --bundle "$f.sigstore.json" \
+            --certificate-identity "https://github.com/aquasecurity/trivy/.github/workflows/reusable-release.yaml@refs/tags/v${TRIVY_VERSION}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com
+          mkdir trivy && tar -xzf "$f" -C trivy trivy
+          echo "$RUNNER_TEMP/trivy" >> "$GITHUB_PATH"
+      - name: Scan for vulnerabilities, secrets and misconfigurations
+        run: |
+          trivy --version
+          trivy fs . \
+            --scanners vuln,secret,misconfig \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --no-progress
