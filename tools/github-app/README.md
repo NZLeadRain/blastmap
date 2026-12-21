@@ -13,6 +13,6 @@ the [manifest flow](https://docs.github.com/en/apps/sharing-github-apps/register
   needs the client secret, so it runs in the Worker (`worker/index.js`), which keeps nothing.
 - **Callback URLs:** production, the `github` branch preview, and `wrangler dev` at http://localhost:8787 (use localhost: wrangler dev rewrites a 127.0.0.1 Origin to the production host).
 
-The client ID is in `wrangler.jsonc` (`vars` and `previews.vars`) ; the
+The client ID is in `wrangler.jsonc` (`vars` and `previews.vars`); the
 client secret is a Worker secret (`GITHUB_CLIENT_SECRET`). The app's private key was not kept:
 sign-in does not use it.
