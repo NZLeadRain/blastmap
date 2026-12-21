@@ -1,12 +1,17 @@
-// Cloudflare Worker that serves the static site in ./public.
-// Deployed by Cloudflare Workers Builds on every push to main; pull requests get preview URLs.
-// Local preview: npx wrangler dev
+// Cloudflare Worker: serves the static site in ./public, plus the small API in ./worker
+// that completes GitHub sign-in. Built by Cloudflare Workers Builds: pushes to main upload a
+// version that is promoted by hand; other branches get previews.
+// Local: npx wrangler dev   (put GITHUB_CLIENT_SECRET in .dev.vars, which git ignores)
 {
   "name": "blastmap",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the API runs Worker code; every other path is a static file with public/_headers applied.
+    "run_worker_first": ["/api/*"]
   },
   // Production is served only on the custom domain.
   "routes": [
@@ -14,8 +19,18 @@
   ],
   "workers_dev": false,
   "observability": { "enabled": true },
+  // GITHUB_CLIENT_SECRET is a Worker secret, never in this file.
+  "vars": {
+    "GITHUB_CLIENT_ID": "",
+    "ALLOWED_ORIGINS": "https://blastmap.carr.net.nz http://localhost:8787"
+  },
   // Workers Builds runs `wrangler preview` for branches other than main, which needs this block.
-  // Previews use the top-level settings; this site has no vars or bindings to override.
-  // Preview URLs are public, like the site itself.
-  "previews": {}
+  // Previews do not inherit vars. Only the `github` branch preview is registered with the GitHub App,
+  // so it is the only preview origin that can sign in.
+  "previews": {
+    "vars": {
+      "GITHUB_CLIENT_ID": "",
+      "ALLOWED_ORIGINS": "https://github.preview.blastmap.carr.net.nz"
+    }
+  }
 }
