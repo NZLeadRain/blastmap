@@ -1,0 +1,271 @@
+{
+ "v": 2,
+ "tiers": [
+  {
+   "id": "t0",
+   "name": "Untrusted",
+   "c": "red"
+  },
+  {
+   "id": "t1",
+   "name": "Semi-trusted (DMZ)",
+   "c": "amber"
+  },
+  {
+   "id": "t2",
+   "name": "Internal",
+   "c": "blue"
+  },
+  {
+   "id": "t3",
+   "name": "Restricted",
+   "c": "purple"
+  }
+ ],
+ "svcs": [],
+ "conns": [
+  {
+   "id": "c00001",
+   "from": "inet",
+   "to": "app1",
+   "svc": [
+    {
+     "n": "RDP",
+     "p": "tcp",
+     "port": "3389"
+    }
+   ],
+   "why": "Port forward for vendor support"
+  },
+  {
+   "id": "c00002",
+   "from": "inet",
+   "to": "cam",
+   "svc": [
+    {
+     "n": "HTTP",
+     "p": "tcp",
+     "port": "80"
+    }
+   ],
+   "why": "View cameras from phone"
+  },
+  {
+   "id": "c00003",
+   "from": "pc2",
+   "to": "sql1",
+   "svc": [
+    {
+     "n": "SQL Server",
+     "p": "tcp",
+     "port": "1433"
+    }
+   ],
+   "why": "Accounts app"
+  }
+ ],
+ "zones": [
+  {
+   "w": 260,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 0,
+   "fw": "edge",
+   "impact": "normal",
+   "id": "inet",
+   "name": "Internet",
+   "role": "internet",
+   "cidr": "0.0.0.0/0",
+   "vlan": "",
+   "notes": "",
+   "pol": {
+    "in": "any",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "ctl": [],
+   "hosts": [],
+   "tier": "t0"
+  },
+  {
+   "w": 340,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 2,
+   "fw": "",
+   "impact": "normal",
+   "id": "lan",
+   "name": "Office LAN",
+   "role": "users",
+   "cidr": "192.168.1.0/24",
+   "vlan": "1",
+   "notes": "Everything lives here",
+   "hosts": [
+    {
+     "id": "dc1",
+     "name": "dc-01",
+     "ip": "192.168.1.10",
+     "notes": ""
+    },
+    {
+     "id": "sql1",
+     "name": "sql-01",
+     "ip": "192.168.1.20",
+     "notes": ""
+    },
+    {
+     "id": "fs1",
+     "name": "files-01",
+     "ip": "192.168.1.30",
+     "notes": ""
+    },
+    {
+     "id": "app1",
+     "name": "app-01",
+     "ip": "192.168.1.40",
+     "notes": ""
+    },
+    {
+     "id": "pc1",
+     "name": "pc-reception",
+     "ip": "192.168.1.101",
+     "notes": ""
+    },
+    {
+     "id": "pc2",
+     "name": "pc-accounts",
+     "ip": "192.168.1.102",
+     "notes": ""
+    },
+    {
+     "id": "cam",
+     "name": "cctv-nvr",
+     "ip": "192.168.1.200",
+     "notes": ""
+    }
+   ],
+   "pol": {
+    "in": "any",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "ctl": [],
+   "tier": "t2"
+  },
+  {
+   "w": 240,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 0,
+   "fw": "",
+   "impact": "normal",
+   "id": "wifi",
+   "name": "Wi-Fi",
+   "role": "guest",
+   "cidr": "192.168.1.0/24",
+   "vlan": "1",
+   "notes": "Same network as the office, one password for everyone",
+   "pol": {
+    "in": "any",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "ctl": [],
+   "hosts": [],
+   "tier": "t0"
+  }
+ ],
+ "fws": [
+  {
+   "id": "edge",
+   "name": "ISP router",
+   "notes": "Default settings"
+  }
+ ],
+ "flows": [
+  {
+   "why": "",
+   "id": "f00004",
+   "from": "inet",
+   "to": "lan",
+   "svc": [
+    {
+     "n": "RDP",
+     "p": "tcp",
+     "port": "3389"
+    },
+    {
+     "n": "HTTP",
+     "p": "tcp",
+     "port": "80"
+    }
+   ]
+  },
+  {
+   "why": "",
+   "id": "f00005",
+   "from": "lan",
+   "to": "inet",
+   "svc": [
+    {
+     "n": "Any",
+     "p": "any",
+     "port": "any"
+    }
+   ]
+  },
+  {
+   "why": "",
+   "id": "f00006",
+   "from": "wifi",
+   "to": "lan",
+   "svc": [
+    {
+     "n": "Any",
+     "p": "any",
+     "port": "any"
+    }
+   ]
+  },
+  {
+   "why": "",
+   "id": "f00007",
+   "from": "lan",
+   "to": "wifi",
+   "svc": [
+    {
+     "n": "Any",
+     "p": "any",
+     "port": "any"
+    }
+   ]
+  },
+  {
+   "why": "",
+   "id": "f00008",
+   "from": "wifi",
+   "to": "inet",
+   "svc": [
+    {
+     "n": "Any",
+     "p": "any",
+     "port": "any"
+    }
+   ]
+  }
+ ],
+ "off": {},
+ "peer": true
+}

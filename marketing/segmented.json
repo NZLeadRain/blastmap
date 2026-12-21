@@ -1,0 +1,555 @@
+{
+ "v": 2,
+ "tiers": [
+  {
+   "id": "t0",
+   "name": "Untrusted",
+   "c": "red"
+  },
+  {
+   "id": "t1",
+   "name": "Semi-trusted (DMZ)",
+   "c": "amber"
+  },
+  {
+   "id": "t2",
+   "name": "Internal",
+   "c": "blue"
+  },
+  {
+   "id": "t3",
+   "name": "Restricted",
+   "c": "purple"
+  }
+ ],
+ "svcs": [],
+ "conns": [],
+ "zones": [
+  {
+   "w": 240,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 0,
+   "fw": "edge",
+   "impact": "normal",
+   "id": "inet",
+   "name": "Internet",
+   "role": "internet",
+   "cidr": "0.0.0.0/0",
+   "vlan": "",
+   "notes": "",
+   "pol": {
+    "in": "any",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "ctl": [],
+   "hosts": [],
+   "tier": "t0"
+  },
+  {
+   "w": 220,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 0,
+   "fw": "edge",
+   "impact": "normal",
+   "id": "wifi",
+   "name": "Guest Wi-Fi",
+   "role": "guest",
+   "cidr": "192.168.50.0/24",
+   "vlan": "50",
+   "notes": "Internet only",
+   "pol": {
+    "in": "any",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "ctl": [],
+   "hosts": [],
+   "tier": "t0"
+  },
+  {
+   "w": 230,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 1,
+   "fw": "edge",
+   "impact": "normal",
+   "id": "vpn",
+   "name": "Remote access",
+   "role": "remote",
+   "cidr": "10.10.0.0/24",
+   "vlan": "10",
+   "notes": "Replaces the RDP port forward",
+   "pol": {
+    "in": "any",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "ctl": [],
+   "hosts": [],
+   "tier": "t1"
+  },
+  {
+   "w": 230,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 2,
+   "fw": "core",
+   "impact": "normal",
+   "id": "staff",
+   "name": "Staff",
+   "role": "users",
+   "cidr": "10.20.0.0/24",
+   "vlan": "20",
+   "notes": "",
+   "hosts": [
+    {
+     "id": "pc1",
+     "name": "pc-reception",
+     "ip": "10.20.0.101",
+     "notes": ""
+    },
+    {
+     "id": "pc2",
+     "name": "pc-accounts",
+     "ip": "10.20.0.102",
+     "notes": ""
+    }
+   ],
+   "pol": {
+    "in": "any",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "ctl": [],
+   "tier": "t2"
+  },
+  {
+   "w": 230,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 2,
+   "fw": "core",
+   "impact": "normal",
+   "id": "srv",
+   "name": "Servers",
+   "role": "servers",
+   "cidr": "10.30.0.0/24",
+   "vlan": "30",
+   "notes": "",
+   "hosts": [
+    {
+     "id": "app1",
+     "name": "app-01",
+     "ip": "10.30.0.40",
+     "notes": ""
+    },
+    {
+     "id": "fs1",
+     "name": "files-01",
+     "ip": "10.30.0.30",
+     "notes": ""
+    }
+   ],
+   "pol": {
+    "in": "any",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "ctl": [],
+   "tier": "t2"
+  },
+  {
+   "w": 210,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 3,
+   "fw": "core",
+   "impact": "normal",
+   "id": "cctv",
+   "name": "CCTV",
+   "role": "ot",
+   "cidr": "10.60.0.0/24",
+   "vlan": "60",
+   "notes": "Cameras and recorder",
+   "hosts": [
+    {
+     "id": "cam",
+     "name": "cctv-nvr",
+     "ip": "10.60.0.200",
+     "notes": ""
+    }
+   ],
+   "pol": {
+    "in": "any",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "ctl": [],
+   "tier": "t3"
+  },
+  {
+   "w": 210,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 3,
+   "fw": "core",
+   "impact": "normal",
+   "id": "data",
+   "name": "Databases",
+   "role": "data",
+   "cidr": "10.40.0.0/24",
+   "vlan": "40",
+   "notes": "",
+   "hosts": [
+    {
+     "id": "sql1",
+     "name": "sql-01",
+     "ip": "10.40.0.20",
+     "notes": ""
+    }
+   ],
+   "pol": {
+    "in": "any",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "ctl": [],
+   "tier": "t3"
+  },
+  {
+   "w": 230,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 3,
+   "fw": "core",
+   "impact": "high",
+   "id": "idm",
+   "name": "Identity",
+   "role": "identity",
+   "cidr": "10.50.0.0/24",
+   "vlan": "50",
+   "notes": "Domain controller",
+   "ctl": [
+    "staff",
+    "srv",
+    "data"
+   ],
+   "pol": {
+    "in": "list",
+    "inFrom": [
+     "staff",
+     "srv",
+     "mgmt"
+    ],
+    "inPorts": "",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   },
+   "hosts": [
+    {
+     "id": "dc1",
+     "name": "dc-01",
+     "ip": "10.50.0.10",
+     "notes": ""
+    }
+   ],
+   "tier": "t3"
+  },
+  {
+   "w": 250,
+   "h": 90,
+   "x": 0,
+   "y": 0,
+   "trust": 3,
+   "fw": "core",
+   "impact": "high",
+   "id": "mgmt",
+   "name": "Management",
+   "role": "mgmt",
+   "cidr": "10.99.0.0/24",
+   "vlan": "99",
+   "notes": "Jump host",
+   "pol": {
+    "in": "none",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "list",
+    "outTo": [
+     "srv",
+     "data",
+     "idm",
+     "cctv"
+    ],
+    "outPorts": ""
+   },
+   "hosts": [
+    {
+     "id": "jp1",
+     "name": "jump-01",
+     "ip": "10.99.0.11",
+     "notes": ""
+    }
+   ],
+   "ctl": [],
+   "tier": "t3"
+  }
+ ],
+ "fws": [
+  {
+   "id": "edge",
+   "name": "FW-EDGE",
+   "notes": ""
+  },
+  {
+   "id": "core",
+   "name": "FW-CORE",
+   "notes": "Segmentation"
+  }
+ ],
+ "flows": [
+  {
+   "why": "Staff and vendor remote access",
+   "id": "f00001",
+   "from": "inet",
+   "to": "vpn",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ]
+  },
+  {
+   "why": "Remote staff to the intranet",
+   "id": "f00002",
+   "from": "vpn",
+   "to": "staff",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ]
+  },
+  {
+   "why": "Guest internet",
+   "id": "f00003",
+   "from": "wifi",
+   "to": "inet",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    },
+    {
+     "n": "DNS",
+     "p": "udp",
+     "port": "53"
+    }
+   ]
+  },
+  {
+   "why": "Web browsing",
+   "id": "f00004",
+   "from": "staff",
+   "to": "inet",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    },
+    {
+     "n": "DNS",
+     "p": "udp",
+     "port": "53"
+    }
+   ]
+  },
+  {
+   "why": "Line-of-business app and file shares",
+   "id": "f00005",
+   "from": "staff",
+   "to": "srv",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    },
+    {
+     "n": "SMB",
+     "p": "tcp",
+     "port": "445"
+    }
+   ]
+  },
+  {
+   "why": "Sign-in",
+   "id": "f00006",
+   "from": "staff",
+   "to": "idm",
+   "svc": [
+    {
+     "n": "Kerberos",
+     "p": "tcp",
+     "port": "88"
+    },
+    {
+     "n": "LDAPS",
+     "p": "tcp",
+     "port": "636"
+    },
+    {
+     "n": "DNS",
+     "p": "udp",
+     "port": "53"
+    }
+   ]
+  },
+  {
+   "why": "View cameras",
+   "id": "f00007",
+   "from": "staff",
+   "to": "cctv",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ]
+  },
+  {
+   "why": "App database",
+   "id": "f00008",
+   "from": "srv",
+   "to": "data",
+   "svc": [
+    {
+     "n": "SQL Server",
+     "p": "tcp",
+     "port": "1433"
+    }
+   ]
+  },
+  {
+   "why": "Service sign-in",
+   "id": "f00009",
+   "from": "srv",
+   "to": "idm",
+   "svc": [
+    {
+     "n": "Kerberos",
+     "p": "tcp",
+     "port": "88"
+    },
+    {
+     "n": "LDAPS",
+     "p": "tcp",
+     "port": "636"
+    },
+    {
+     "n": "DNS",
+     "p": "udp",
+     "port": "53"
+    }
+   ]
+  },
+  {
+   "why": "Server admin",
+   "id": "f0000a",
+   "from": "mgmt",
+   "to": "srv",
+   "svc": [
+    {
+     "n": "RDP",
+     "p": "tcp",
+     "port": "3389"
+    },
+    {
+     "n": "SSH",
+     "p": "tcp",
+     "port": "22"
+    }
+   ]
+  },
+  {
+   "why": "Database admin",
+   "id": "f0000b",
+   "from": "mgmt",
+   "to": "data",
+   "svc": [
+    {
+     "n": "RDP",
+     "p": "tcp",
+     "port": "3389"
+    }
+   ]
+  },
+  {
+   "why": "Domain admin",
+   "id": "f0000c",
+   "from": "mgmt",
+   "to": "idm",
+   "svc": [
+    {
+     "n": "RDP",
+     "p": "tcp",
+     "port": "3389"
+    }
+   ]
+  },
+  {
+   "why": "Recorder admin",
+   "id": "f0000d",
+   "from": "mgmt",
+   "to": "cctv",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ]
+  }
+ ],
+ "off": {},
+ "peer": true
+}

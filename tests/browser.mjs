@@ -1,5 +1,6 @@
 // Drives headless Chromium over the DevTools protocol.
 // node tests/browser.mjs <page-path> [fixture.json|-] [--sample] [--save out.json] [--js expr] [--shot out.png]
+//   [--size 1440x900] [--scale 2]   viewport size and device pixel ratio, for sharp screenshots
 // Prints the Findings tab as JSON lines. Needs the dev server (npm run serve) on 127.0.0.1:8000.
 // Fails (exit 2) on page exceptions, console errors, CSP violations or any request that leaves the site.
 // CHROME picks the browser binary; CHROME_ARGS adds flags (CI uses --no-sandbox).
@@ -18,6 +19,7 @@ try{
  const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
  const ev=async x=>{const r=(await send('Runtime.evaluate',{expression:x,awaitPromise:true,returnByValue:true})).result;if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description);return r.result.value};
  await send('Runtime.enable');await send('Log.enable');await send('Network.enable');
+ if(arg('--size')||arg('--scale')){const [w,h]=(arg('--size')||'1440x900').split('x').map(Number);await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:Number(arg('--scale')||1),mobile:false})}
  const go=async u=>{await send('Page.navigate',{url:BASE+u});await sleep(1500)};
  await go('/404.html');  // any same-origin page with an icon, to seed localStorage before the app loads
  if(fixture&&fixture!=='-')await ev(`localStorage.setItem('zonemap.v1',${JSON.stringify(fs.readFileSync(fixture,'utf8'))})`);
