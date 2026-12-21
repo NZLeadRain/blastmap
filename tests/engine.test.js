@@ -1,6 +1,6 @@
 // Rule engine tests. Run: npm test   (UPDATE=1 npm test rewrites the golden files)
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
-const E=require('../engine.js');
+const E=require('../public/engine.js');
 const fx=n=>JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures',n+'.json'),'utf8'));
 const run=d=>{const S=E.norm(d);return E.check(S).map(x=>({sev:E.SEV[x.sev],rule:x.r.id,at:x.flow||x.zone||x.conn,msg:x.msg}))};
 const ids=(fd,rule)=>fd.filter(x=>x.rule===rule);

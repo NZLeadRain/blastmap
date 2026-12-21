@@ -1,0 +1,12 @@
+// Cloudflare Worker that serves the static site in ./public.
+// Deployed by .github/workflows/ci.yml on pushes to main. Local preview: npx wrangler dev
+{
+  "name": "blastmap",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
