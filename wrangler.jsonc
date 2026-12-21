@@ -19,9 +19,10 @@
   ],
   "workers_dev": false,
   "observability": { "enabled": true },
+  // GitHub App "BlastmapApp" (github.com/apps/blastmapapp), owned by carrnetnz. The client ID is public;
   // GITHUB_CLIENT_SECRET is a Worker secret, never in this file.
   "vars": {
-    "GITHUB_CLIENT_ID": "",
+    "GITHUB_CLIENT_ID": "Iv23lizwMvuWBGPPGD7z",
     "ALLOWED_ORIGINS": "https://blastmap.carr.net.nz http://localhost:8787"
   },
   // Workers Builds runs `wrangler preview` for branches other than main, which needs this block.
@@ -29,7 +30,7 @@
   // so it is the only preview origin that can sign in.
   "previews": {
     "vars": {
-      "GITHUB_CLIENT_ID": "",
+      "GITHUB_CLIENT_ID": "Iv23lizwMvuWBGPPGD7z",
       "ALLOWED_ORIGINS": "https://github.preview.blastmap.carr.net.nz"
     }
   }
