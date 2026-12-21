@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blastmap</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Map your network flows and security zones, then check the design against segmentation rules referenced to NIST, CIS, PCI DSS and IEC 62443. Free and open source, in alpha.">
@@ -23,7 +23,7 @@
 <header>
 <h1 id="app-name">Blastmap</h1><span class="stage" data-stage title="Work in progress: features, rules and the saved format may still change">Alpha</span>
 <nav>
-<button id="b-zone">Add zone</button><button id="b-fw">Add firewall</button><button id="b-arr">Tidy layout</button><button id="b-lbl">Labels: ports</button><button id="b-undo">Undo</button><button id="b-redo">Redo</button><button id="b-exp">Export</button><button id="b-pdf">PDF</button><button id="b-imp">Import</button><button id="b-sam">Sample</button><button id="b-new">Blank</button><button id="b-theme" title="Switch between following your system, light and dark">Theme: auto</button>
+<button id="b-zone">Add zone</button><button id="b-fw">Add firewall</button><button id="b-arr">Tidy layout</button><button id="b-lbl">Labels: ports</button><button id="b-undo">Undo</button><button id="b-redo">Redo</button><button id="b-exp">Export</button><button id="b-pdf">PDF</button><button id="b-imp">Import</button><button id="b-gh" title="Save and open designs in your own GitHub repository">GitHub</button><button id="b-sam">Sample</button><button id="b-new">Blank</button><button id="b-theme" title="Switch between following your system, light and dark">Theme: auto</button>
 </nav>
 <a class="help" href="docs/" target="_blank" rel="noopener">Help</a>
 </header>
@@ -45,6 +45,9 @@
 <aside id="side"><div class="tabs"><button data-tab="ins">Inspect</button><button data-tab="find">Findings <span id="fc"></span></button><button data-tab="tiers">Tiers</button><button data-tab="rules">Rules</button></div><div id="pane"></div></aside>
 </main>
 <div id="modal" hidden><div class="box"><h2 id="mt"></h2><p class="tip" id="mmsg"></p><textarea id="mx" spellcheck="false"></textarea><div class="row"><button id="mcopy" class="pri">Copy</button><button id="mload" class="pri">Load</button><button id="mclose">Close</button></div></div></div>
+<div id="ghm" class="overlay" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="gh-title"><h2 id="gh-title">GitHub</h2><div id="gh-body"></div><div class="row"><button id="gh-close">Close</button></div></div></div>
 <script src="engine.js"></script>
+<script src="github.js"></script>
 <script src="app.js"></script>
+<script src="github-ui.js"></script>
 </body></html>

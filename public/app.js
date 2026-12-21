@@ -546,4 +546,8 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeEl
 const load=()=>{try{const o=JSON.parse(localStorage.getItem('zonemap.v1'));return o&&Array.isArray(o.zones)?norm(o):null}catch(e){return null}};
 S=load();if(!S){S=sample();tidy()}
 draw();requestAnimationFrame(fit);
+/* The small surface other scripts (github-ui.js) may use. */
+globalThis.Blastmap={APP,esc,today,get design(){return S},
+ replace(o){change(()=>{S=norm(o);sel=null;trace=htrace=null});fit()},
+ edit(fn){change(()=>fn(S))}};
 }

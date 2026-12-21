@@ -29,7 +29,7 @@ jobs:
           node-version: 22
       - name: Rule engine tests
         run: npm test
-      - name: Browser smoke test (no errors, CSP violations or third-party requests)
+      - name: Browser tests (no errors, CSP violations or third-party requests; GitHub panel against a fake GitHub)
         env:
           CHROME: google-chrome
           CHROME_ARGS: --no-sandbox
@@ -40,6 +40,9 @@ jobs:
           test "$(wc -l < findings.txt)" -gt 0
           node tests/browser.mjs /index.html tests/fixtures/coverage.json > /dev/null
           node tests/browser.mjs /docs/ - > /dev/null
+          out=$(node tests/browser.mjs /index.html tests/fixtures/sample-v2.json --js "$(cat tests/github-ui.check.js)" | head -1)
+          echo "GitHub panel: $out"
+          test "$(echo "$out" | python3 -c 'import json,sys;print(json.load(sys.stdin)["ok"])')" = True
 
   scan:
     name: Trivy scan
