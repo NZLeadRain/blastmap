@@ -1,0 +1,98 @@
+[
+ {
+  "sev": "Fail",
+  "rule": "any",
+  "at": "fbolbwt",
+  "msg": "Remote access → Staff allows any port"
+ },
+ {
+  "sev": "Fail",
+  "rule": "admin",
+  "at": "fzcyrti",
+  "msg": "RDP from Staff into App servers"
+ },
+ {
+  "sev": "Warn",
+  "rule": "skip",
+  "at": "fmb5u1n",
+  "msg": "Web DMZ jumps 2 tiers to Databases"
+ },
+ {
+  "sev": "Warn",
+  "rule": "egress",
+  "at": "fxywq9j",
+  "msg": "Databases connects straight out to Internet"
+ },
+ {
+  "sev": "Warn",
+  "rule": "ctlpath",
+  "at": "dmz",
+  "msg": "From Web DMZ an attacker can reach Monitoring (1 hop), which controls Staff, App servers, Databases"
+ },
+ {
+  "sev": "Warn",
+  "rule": "ctlpath",
+  "at": "vpn",
+  "msg": "From Remote access an attacker can reach Monitoring (2 hops), which controls Staff, App servers, Databases"
+ },
+ {
+  "sev": "Warn",
+  "rule": "lateral",
+  "at": "cnky5ie",
+  "msg": "SMB from app-01 to app-02 inside App servers"
+ },
+ {
+  "sev": "Advice",
+  "rule": "skip",
+  "at": "fy35nu5",
+  "msg": "Web DMZ jumps 2 tiers to Monitoring (explicitly allowed by Monitoring’s inbound policy)"
+ },
+ {
+  "sev": "Advice",
+  "rule": "egress",
+  "at": "fg8j42t",
+  "msg": "Monitoring connects straight out to Internet (explicitly allowed by Monitoring’s outbound policy)"
+ },
+ {
+  "sev": "Advice",
+  "rule": "clear",
+  "at": "fgsl2ci",
+  "msg": "HTTP crosses in cleartext from Untrusted to Semi-trusted (DMZ)"
+ },
+ {
+  "sev": "Advice",
+  "rule": "why",
+  "at": "fmb5u1n",
+  "msg": "Web DMZ → Databases has no reason recorded"
+ },
+ {
+  "sev": "Advice",
+  "rule": "exposed",
+  "at": "fy35nu5",
+  "msg": "Monitoring listens to Web DMZ on 1514/tcp"
+ },
+ {
+  "sev": "Advice",
+  "rule": "unused",
+  "at": "fgsl2ci",
+  "msg": "Internet → Web DMZ allows HTTP but no host connection uses it"
+ },
+ {
+  "sev": "Advice",
+  "rule": "unused",
+  "at": "fjmsl95",
+  "msg": "Management → App servers allows WinRM but no host connection uses it"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "fmb5u1n",
+  "msg": "Web DMZ → Databases reaches every host in Databases (1), with no host connections mapped"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "fzcyrti",
+  "msg": "Staff → App servers reaches every host in App servers (2), with no host connections mapped"
+ }
+]

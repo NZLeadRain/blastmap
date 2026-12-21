@@ -1,0 +1,14 @@
+{"sev":"Breach","rule":"No any-port rules","msg":"Remote access → Staff allows any port"}
+{"sev":"Breach","rule":"Admin protocols only from management","msg":"RDP from Staff into App servers"}
+{"sev":"Warning","rule":"Control planes are out of reach of low-trust zones","msg":"From Web DMZ an attacker can reach Monitoring (1 hop), which controls agents in Staff, App servers, Databases"}
+{"sev":"Warning","rule":"Control planes are out of reach of low-trust zones","msg":"From Remote access an attacker can reach Monitoring (2 hops), which controls agents in Staff, App servers, Databases"}
+{"sev":"Warning","rule":"One trust tier at a time","msg":"Web DMZ jumps 2 tiers to Databases"}
+{"sev":"Warning","rule":"Encrypt across trust boundaries","msg":"HTTP crosses from Untrusted to Semi-trusted (DMZ)"}
+{"sev":"Warning","rule":"The most restricted tier does not reach the internet","msg":"Databases talks directly to Internet"}
+{"sev":"Warning","rule":"Limit admin protocols between hosts in a zone","msg":"SMB from app-01 to app-02 inside App servers"}
+{"sev":"Note","rule":"Know where high-impact listeners are exposed","msg":"Monitoring listens to Web DMZ on 1514/tcp"}
+{"sev":"Note","rule":"Zone flows only allow what hosts use","msg":"Internet → Web DMZ allows HTTP but no host connection uses it"}
+{"sev":"Note","rule":"Zone flows only allow what hosts use","msg":"Management → App servers allows WinRM but no host connection uses it"}
+{"sev":"Note","rule":"Scope zone flows to hosts","msg":"Web DMZ → Databases reaches every host in Databases (1), with no host connections mapped"}
+{"sev":"Note","rule":"Scope zone flows to hosts","msg":"Staff → App servers reaches every host in App servers (2), with no host connections mapped"}
+{"sev":"Note","rule":"Every flow has a business reason","msg":"Web DMZ → Databases has no purpose recorded"}

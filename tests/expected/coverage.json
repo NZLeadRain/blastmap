@@ -1,0 +1,362 @@
+[
+ {
+  "sev": "Fail",
+  "rule": "skip",
+  "at": "f2",
+  "msg": "Internet reaches Users directly from the outermost tier, skipping 1 tier"
+ },
+ {
+  "sev": "Fail",
+  "rule": "skip",
+  "at": "f3",
+  "msg": "Partner reaches Databases directly from the outermost tier, skipping 3 tiers"
+ },
+ {
+  "sev": "Fail",
+  "rule": "any",
+  "at": "f8",
+  "msg": "VPN → Users allows any port"
+ },
+ {
+  "sev": "Fail",
+  "rule": "any",
+  "at": "c9",
+  "msg": "web-01 → app-02 allows any port"
+ },
+ {
+  "sev": "Fail",
+  "rule": "admin",
+  "at": "f10",
+  "msg": "RDP, Telnet from Users into Apps"
+ },
+ {
+  "sev": "Fail",
+  "rule": "admin",
+  "at": "f18",
+  "msg": "Agent push from SIEM into Management"
+ },
+ {
+  "sev": "Fail",
+  "rule": "policy",
+  "at": "f3",
+  "msg": "Partner isn't on Databases’ inbound list"
+ },
+ {
+  "sev": "Fail",
+  "rule": "policy",
+  "at": "f6",
+  "msg": "DMZ isn't on Databases’ inbound list"
+ },
+ {
+  "sev": "Fail",
+  "rule": "policy",
+  "at": "f12",
+  "msg": "Databases doesn't accept Veeam inbound"
+ },
+ {
+  "sev": "Fail",
+  "rule": "policy",
+  "at": "f13",
+  "msg": "SIEM doesn't accept Wazuh enrol inbound"
+ },
+ {
+  "sev": "Fail",
+  "rule": "policy",
+  "at": "f24",
+  "msg": "Plant shouldn't start any connections"
+ },
+ {
+  "sev": "Fail",
+  "rule": "policy",
+  "at": "f25",
+  "msg": "Plant accepts no inbound connections"
+ },
+ {
+  "sev": "Fail",
+  "rule": "policy",
+  "at": "f26",
+  "msg": "Apps isn't on Databases’ outbound list"
+ },
+ {
+  "sev": "Warn",
+  "rule": "skip",
+  "at": "f6",
+  "msg": "DMZ jumps 3 tiers to Databases"
+ },
+ {
+  "sev": "Warn",
+  "rule": "skip",
+  "at": "f12",
+  "msg": "Apps jumps 2 tiers to Databases"
+ },
+ {
+  "sev": "Warn",
+  "rule": "skip",
+  "at": "f16",
+  "msg": "Apps jumps 2 tiers to Management"
+ },
+ {
+  "sev": "Warn",
+  "rule": "skip",
+  "at": "f17",
+  "msg": "Users jumps 2 tiers to Management"
+ },
+ {
+  "sev": "Warn",
+  "rule": "egress",
+  "at": "f22",
+  "msg": "Management connects straight out to Internet"
+ },
+ {
+  "sev": "Warn",
+  "rule": "egress",
+  "at": "f24",
+  "msg": "Plant connects straight out to Internet"
+ },
+ {
+  "sev": "Warn",
+  "rule": "mgmt",
+  "at": "f17",
+  "msg": "Users starts HTTPS into Management"
+ },
+ {
+  "sev": "Warn",
+  "rule": "mgmt",
+  "at": "f18",
+  "msg": "SIEM starts Agent push into Management"
+ },
+ {
+  "sev": "Warn",
+  "rule": "fw",
+  "at": "apps",
+  "msg": "Apps has flows but no enforcing firewall"
+ },
+ {
+  "sev": "Warn",
+  "rule": "clear",
+  "at": "f13",
+  "msg": "Syslog crosses in cleartext from Workplace to Core"
+ },
+ {
+  "sev": "Warn",
+  "rule": "clear",
+  "at": "f16",
+  "msg": "Syslog crosses in cleartext from Workplace to Vault"
+ },
+ {
+  "sev": "Warn",
+  "rule": "ctlpath",
+  "at": "partner",
+  "msg": "From Partner an attacker can reach SIEM (3 hops), which controls Users, Apps, DMZ"
+ },
+ {
+  "sev": "Warn",
+  "rule": "ctlpath",
+  "at": "dmz",
+  "msg": "From DMZ an attacker can reach SIEM (1 hop), which controls Users, Apps"
+ },
+ {
+  "sev": "Warn",
+  "rule": "ctlpath",
+  "at": "vpn",
+  "msg": "From VPN an attacker can reach SIEM (2 hops), which controls Users, Apps"
+ },
+ {
+  "sev": "Warn",
+  "rule": "ctlmark",
+  "at": "siem",
+  "msg": "SIEM controls 3 zones but isn't marked high impact"
+ },
+ {
+  "sev": "Warn",
+  "rule": "impact",
+  "at": "idm",
+  "msg": "Identity is high impact but accepts inbound from anyone. Set an inbound policy."
+ },
+ {
+  "sev": "Warn",
+  "rule": "impact",
+  "at": "mgmt",
+  "msg": "Management is high impact but accepts inbound from anyone. Set an inbound policy."
+ },
+ {
+  "sev": "Warn",
+  "rule": "lateral",
+  "at": "c2",
+  "msg": "SMB, RDP from pc-01 to pc-02 inside Users"
+ },
+ {
+  "sev": "Warn",
+  "rule": "lateral",
+  "at": "c3",
+  "msg": "SSH from app-01 to app-02 inside Apps"
+ },
+ {
+  "sev": "Warn",
+  "rule": "hostflow",
+  "at": "c5",
+  "msg": "The Users → Apps zone flow doesn’t allow SQL Server for pc-01 → app-01"
+ },
+ {
+  "sev": "Warn",
+  "rule": "hostflow",
+  "at": "c7",
+  "msg": "The Users → Management zone flow doesn’t allow RDP for pc-02 → jump-01"
+ },
+ {
+  "sev": "Warn",
+  "rule": "hostflow",
+  "at": "c9",
+  "msg": "The DMZ → Apps zone flow doesn’t allow Any for web-01 → app-02"
+ },
+ {
+  "sev": "Advice",
+  "rule": "skip",
+  "at": "f7",
+  "msg": "VPN jumps 3 tiers to Databases (explicitly allowed by Databases’ inbound policy)"
+ },
+ {
+  "sev": "Advice",
+  "rule": "skip",
+  "at": "f15",
+  "msg": "DMZ jumps 2 tiers to SIEM (explicitly allowed by SIEM’s inbound policy)"
+ },
+ {
+  "sev": "Advice",
+  "rule": "egress",
+  "at": "f23",
+  "msg": "Databases connects straight out to Internet (explicitly allowed by Databases’ outbound policy)"
+ },
+ {
+  "sev": "Advice",
+  "rule": "twoway",
+  "at": "f11",
+  "msg": "Users and Internet each start connections to the other"
+ },
+ {
+  "sev": "Advice",
+  "rule": "twoway",
+  "at": "f20",
+  "msg": "Management and Apps each start connections to the other"
+ },
+ {
+  "sev": "Advice",
+  "rule": "twoway",
+  "at": "f26",
+  "msg": "Databases and Apps each start connections to the other"
+ },
+ {
+  "sev": "Advice",
+  "rule": "clear",
+  "at": "f1",
+  "msg": "HTTP crosses in cleartext from Outside to Edge; SMTP from Internet to DMZ is only encrypted if both ends agree; enforce TLS where you can"
+ },
+ {
+  "sev": "Advice",
+  "rule": "clear",
+  "at": "f3",
+  "msg": "SQL Server from Partner to Databases is only encrypted if both ends agree; enforce TLS where you can"
+ },
+ {
+  "sev": "Advice",
+  "rule": "why",
+  "at": "f2",
+  "msg": "Internet → Users has no reason recorded"
+ },
+ {
+  "sev": "Advice",
+  "rule": "exposed",
+  "at": "f3",
+  "msg": "Databases listens to Partner on 1433/tcp"
+ },
+ {
+  "sev": "Advice",
+  "rule": "exposed",
+  "at": "f6",
+  "msg": "Databases listens to DMZ on 1433/tcp"
+ },
+ {
+  "sev": "Advice",
+  "rule": "exposed",
+  "at": "f7",
+  "msg": "Databases listens to VPN on 1433/tcp"
+ },
+ {
+  "sev": "Advice",
+  "rule": "unused",
+  "at": "f1",
+  "msg": "Internet → DMZ allows HTTPS, HTTP but no host connection uses it"
+ },
+ {
+  "sev": "Advice",
+  "rule": "unused",
+  "at": "f5",
+  "msg": "DMZ → Apps allows HTTPS, SMTP but no host connection uses it"
+ },
+ {
+  "sev": "Advice",
+  "rule": "unused",
+  "at": "f9",
+  "msg": "Users → Identity allows SMB, DNS but no host connection uses it"
+ },
+ {
+  "sev": "Advice",
+  "rule": "unused",
+  "at": "f10",
+  "msg": "Users → Apps allows RDP, Telnet but no host connection uses it"
+ },
+ {
+  "sev": "Advice",
+  "rule": "unused",
+  "at": "f17",
+  "msg": "Users → Management allows HTTPS but no host connection uses it"
+ },
+ {
+  "sev": "Advice",
+  "rule": "unused",
+  "at": "f20",
+  "msg": "Management → Apps allows RDP but no host connection uses it"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "f2",
+  "msg": "Internet → Users reaches every host in Users (2), with no host connections mapped"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "f8",
+  "msg": "VPN → Users reaches every host in Users (2), with no host connections mapped"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "f16",
+  "msg": "Apps → Management reaches every host in Management (1), with no host connections mapped"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "f18",
+  "msg": "SIEM → Management reaches every host in Management (1), with no host connections mapped"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "f19",
+  "msg": "Apps → Users reaches every host in Users (2), with no host connections mapped"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "f21",
+  "msg": "Management → Identity reaches every host in Identity (1), with no host connections mapped"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "f26",
+  "msg": "Databases → Apps reaches every host in Apps (2), with no host connections mapped"
+ }
+]
