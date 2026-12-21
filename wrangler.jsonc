@@ -1,5 +1,6 @@
 // Cloudflare Worker that serves the static site in ./public.
-// Deployed by .github/workflows/ci.yml on pushes to main. Local preview: npx wrangler dev
+// Deployed by Cloudflare Workers Builds on every push to main; pull requests get preview URLs.
+// Local preview: npx wrangler dev
 {
   "name": "blastmap",
   "compatibility_date": "2026-12-01",
@@ -7,6 +8,12 @@
     "directory": "./public",
     "not_found_handling": "404-page"
   },
-  "workers_dev": true,
+  // Production is served only on the custom domain.
+  "routes": [
+    { "pattern": "blastmap.carr.net.nz", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  // Keep per-version preview URLs (on workers.dev) so pull requests can be checked before merging.
+  "preview_urls": true,
   "observability": { "enabled": true }
 }
