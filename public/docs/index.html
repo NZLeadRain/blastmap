@@ -40,6 +40,7 @@
 <li><a href="#crosswalk">Framework cross-reference</a></li>
 <li><a href="#catalogue">Standard traffic</a></li>
 <li><a href="#saving">Saving, sharing and PDF</a></li>
+<li><a href="#github">Saving to GitHub</a></li>
 <li><a href="#keys">Keyboard</a></li>
 <li><a href="#changes">What changed in the rules</a></li>
 </ol>
@@ -187,7 +188,26 @@
 <li><b>PDF</b> saves the current view as a diagram page, followed by the findings.</li>
 <li><b>Theme</b> switches between following your system, light and dark.</li>
 </ul>
-<p>Designs never leave your browser unless you export them. The page loads its fonts from Google Fonts.</p>
+<p>Designs never leave your browser unless you export them or save them to GitHub. Everything the page needs, fonts included, comes from this site.</p>
+</section>
+
+<section id="github">
+<h2>Saving to GitHub</h2>
+<p>You can keep designs in a repository in your own GitHub account. Every save is a commit, so you get history, diffs and pull requests, and nobody but you and your collaborators can see them.</p>
+<ol>
+<li>Click <b>GitHub</b>, then <b>Sign in with GitHub</b>.</li>
+<li>If you have nowhere to save yet, the panel links to <b>create a private repository</b> (named <code>blastmap-designs</code> by default) and to <b>give <span data-app>Blastmap</span> access</b>. When GitHub asks, choose <i>Only select repositories</i> and pick that one.</li>
+<li>Back in the panel, pick the repository, give the design a name and click <b>Save</b>.</li>
+</ol>
+<p>Each design gets its own folder: <code>designs/&lt;name&gt;/design.json</code>, in the same format as Export, and <code>FINDINGS.md</code>, the findings when it was saved, so you can read them on GitHub without opening <span data-app>Blastmap</span>. Saving again updates both. <b>Open</b> loads a saved design in place of the current one; Undo brings back what you had.</p>
+<p>If someone else saved the same design after you opened it, <span data-app>Blastmap</span> doesn't overwrite their work. It asks whether to open their version or overwrite it with yours.</p>
+<h3>What <span data-app>Blastmap</span> can access</h3>
+<ul>
+<li>It signs in through a GitHub App, <a href="https://github.com/apps/blastmapapp">BlastmapApp</a>, whose only permission is to read and write files, and only in the repositories you give it. It can't see your other repositories, and you can remove its access at any time in GitHub under <i>Settings → Applications</i>.</li>
+<li>Your designs go straight from your browser to GitHub. This site only helps with signing in, and keeps nothing.</li>
+<li>The sign-in lasts until you close the tab, and no longer than eight hours. <b>Sign out</b> ends it straight away.</li>
+<li>Saving to a public repository makes the design public: the panel warns you when you pick one.</li>
+</ul>
 </section>
 
 <section id="keys">

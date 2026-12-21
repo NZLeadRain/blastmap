@@ -1,0 +1,17 @@
+{
+  "name": "Blastmap",
+  "url": "https://blastmap.carr.net.nz",
+  "description": "Saves Blastmap network designs to a repository you choose. It can read and write files in that repository only.",
+  "public": true,
+  "default_permissions": { "contents": "write" },
+  "default_events": [],
+  "hook_attributes": { "url": "https://blastmap.carr.net.nz/api/github/webhook", "active": false },
+  "callback_urls": [
+    "https://blastmap.carr.net.nz/",
+    "https://github.preview.blastmap.carr.net.nz/",
+    "http://localhost:8787/"
+  ],
+  "setup_url": "https://blastmap.carr.net.nz/?github=installed",
+  "setup_on_update": true,
+  "request_oauth_on_install": false
+}

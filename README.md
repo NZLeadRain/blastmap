@@ -2,7 +2,8 @@
 
 Blastmap (alpha): a browser-based network segmentation designer. Place zones in trust tiers, put
 firewalls between them and draw flows. It checks the design against segmentation rules, traces
-attack paths, and exports a PDF. No build step.
+attack paths, and exports a PDF. Designs can be saved to a repository in your own GitHub account.
+No build step.
 
 Alpha software: features, rules and the saved format may still change.
 
@@ -11,7 +12,10 @@ The product name lives in one place, `brand.js`.
 ## Run it
 
     npm run serve        # http://127.0.0.1:8000/  (serves public/)
-    npx wrangler dev     # the same site under Cloudflare's runtime, with _headers and _redirects applied
+    npx wrangler dev     # http://localhost:8787/  the Worker too: _headers, _redirects and GitHub sign-in
+
+GitHub sign-in needs the app's client secret locally: put `GITHUB_CLIENT_SECRET=...` in `.dev.vars`
+(git ignores it). Use `localhost`, not `127.0.0.1`: it is the address registered with the GitHub App.
 
 ## Files
 
@@ -25,29 +29,42 @@ The product name lives in one place, `brand.js`.
 | `styles.css` | App styles |
 | `engine.js` | Data model, traffic catalogue, design rules and the checker. No DOM; runs in the browser and in Node |
 | `app.js` | Canvas, panels, editing, export and PDF |
+| `github.js` | GitHub sign-in (PKCE) and reading and writing designs through the GitHub API. No UI |
+| `github-ui.js` | The GitHub panel |
 | `fonts/` | Self-hosted Inter and JetBrains Mono (OFL) |
 | `public/docs/` | User guide. The rule reference, cross-reference and traffic tables are generated from `engine.js` |
 | `public/_headers`, `public/_redirects` | Security headers and redirects, applied by Cloudflare |
-| `wrangler.jsonc` (repo root) | Cloudflare Worker config: serves `public/` |
+| `wrangler.jsonc` (repo root) | Cloudflare Worker config: serves `public/` and runs `worker/` for `/api/*` |
+| `worker/index.js` (repo root) | Completes GitHub sign-in: exchanges the code for a token with the app's client secret. Stores nothing |
+| `tools/github-app/` (repo root) | The GitHub App's registration manifest |
 | `.github/workflows/ci.yml` | Tests on every push and pull request (deploys are done by Workers Builds) |
 | `tests/` (repo root) | Rule tests, fixtures and a headless-browser harness |
 
 ## Security
 
-Both pages set a Content Security Policy: scripts, styles, fonts and requests are limited to the
-site itself, with no inline scripts. The app makes no third-party requests. Designs are stored in
-the browser (`localStorage`) and leave it only when you export them.
+Both pages set a Content Security Policy: scripts, styles and fonts come only from the site itself,
+with no inline scripts, and the app can connect only to the site and `api.github.com`. Designs are
+stored in the browser (`localStorage`) and leave it only when you export them or save them to GitHub.
+
+GitHub storage uses a GitHub App (BlastmapApp, owned by `carrnetnz`) whose only permission is
+Contents read and write on the repositories each user selects. Sign-in uses PKCE; the Worker adds the
+client secret to the code exchange and keeps nothing. The browser calls the GitHub API directly, so
+designs never pass through this site. Tokens live in `sessionStorage` and expire after 8 hours.
 
 ## Deploying
 
 The site is live at https://blastmap.carr.net.nz.
 
-[Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) deploys
-`public/` on every push to `main`, using `wrangler.jsonc`. Its build command runs `npm test`, so a
-failing rule test stops a deploy. Pull requests get a preview URL on workers.dev.
+[Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) builds every
+push using `wrangler.jsonc`. A push to `main` uploads a new version, which goes live only when it is
+promoted in the Cloudflare dashboard (Deployments). Other branches get a preview at
+`<branch>.preview.blastmap.carr.net.nz`; only the `github` branch preview can complete GitHub sign-in.
+
+The Worker secret `GITHUB_CLIENT_SECRET` must be set for production and for previews (Previews Base);
+the app's credentials are kept in a secrets store, never in this repository.
 
 `main` is protected: changes arrive through pull requests, which must pass the **Test** and
-**Trivy scan** checks in `.github/workflows/ci.yml` (rule tests, a headless-Chrome smoke test, and a
+**Trivy scan** checks in `.github/workflows/ci.yml` (rule and Worker tests, headless-Chrome tests including the GitHub panel against a fake GitHub, and a
 Trivy scan for vulnerabilities, secrets and misconfigurations that fails on anything high or critical).
 Trivy is pinned to a known-good release and verified by checksum and Sigstore signature before it runs. No Cloudflare
 credentials are stored in GitHub. Actions are pinned to commit SHAs; Dependabot proposes updates weekly.
