@@ -533,10 +533,7 @@ async function buildPdf(){
  pages.push({w:fw,h:fh,ops});
  return makePdf(pages,img)}
 $('#b-pdf').onclick=async()=>{const b=$('#b-pdf');if(b.disabled)return;b.disabled=true;b.textContent='Making PDF\u2026';
- try{const blob=await buildPdf();let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
-  if(!dl){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=`${APP_SLUG}-${today()}.pdf`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1e4);flash('PDF saved.');return}
-  try{await dl.save({filename:`${APP_SLUG}-${today()}.pdf`,data:blob});flash('PDF saved.')}
-  catch(e){const c=e?.code;flash(c==='declined'?'PDF not saved.':c==='rate_limited'?'A save prompt is already open. Try again in a moment.':c==='host_unavailable'?'This app can\u2019t save files. Open the artifact in a browser to save the PDF.':'Couldn\u2019t save the PDF here.')}}
+ try{const blob=await buildPdf(),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=`${APP_SLUG}-${today()}.pdf`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1e4);flash('PDF saved.')}
  catch(e){console.error(e);flash('Couldn\u2019t build the PDF.')}
  finally{b.disabled=false;b.textContent='PDF'}};
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;
@@ -547,7 +544,6 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeEl
  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}});
 
 const load=()=>{try{const o=JSON.parse(localStorage.getItem('zonemap.v1'));return o&&Array.isArray(o.zones)?norm(o):null}catch(e){return null}};
-window.claude?.hot?.snapshot?.(()=>({S,V}));
-const start=d=>{if(d?.S)S=norm(d.S);else{S=load();if(!S){S=sample();tidy()}}if(d?.V)V=d.V;draw();if(!d?.V)requestAnimationFrame(fit)};
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+S=load();if(!S){S=sample();tidy()}
+draw();requestAnimationFrame(fit);
 }
