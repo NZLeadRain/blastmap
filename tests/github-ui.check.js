@@ -72,6 +72,22 @@
     if (!files.get('designs/head-office/design.json').message.startsWith('Update head-office design')) throw new Error('update message');
     click('#gh-save'); await until(() => text().includes('No changes to save'), 'unchanged save');
 
+    // Save > Save to GitHub with the panel closed saves straight away and names the design in the menu.
+    click('#gh-close');
+    Blastmap.edit(S => { S.zones[0].notes = 'quick'; });
+    click('#b-savemenu');
+    if ($('#b-ghsave').textContent !== 'Save to GitHub (head-office)' || $('#b-ghsaveas').hidden) throw new Error('save menu label: ' + $('#b-ghsave').textContent);
+    click('#b-ghsave');
+    await until(() => JSON.parse(decode(files.get('designs/head-office/design.json').b64)).zones[0].notes === 'quick', 'quick save');
+    if (!$('#ghm').hidden) throw new Error('panel opened on a clean quick save');
+    if ($('#m-save').hidden === false) throw new Error('menu stayed open');
+    // Ctrl+S does the same.
+    Blastmap.edit(S => { S.zones[0].notes = 'ctrl-s'; });
+    dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true, bubbles: true }));
+    await until(() => JSON.parse(decode(files.get('designs/head-office/design.json').b64)).zones[0].notes === 'ctrl-s', 'ctrl+s save');
+    if ($('#b-gh').textContent !== 'tester' || !$('#b-gh').classList.contains('on')) throw new Error('header chip: ' + $('#b-gh').textContent);
+    click('#b-gh'); await until(() => $('#gh-repo'), 'panel again');
+
     // Someone else saves on GitHub: the next save reports a conflict instead of overwriting.
     const theirs = JSON.parse(decode(files.get('designs/head-office/design.json').b64)); theirs.zones[0].notes = 'theirs';
     files.set('designs/head-office/design.json', { sha: 'other', b64: btoa(unescape(encodeURIComponent(JSON.stringify(theirs, null, 2)))), message: 'someone else' });

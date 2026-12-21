@@ -272,7 +272,7 @@ ${details('bulk',false,'Add several at once',`<label>One host per line: name, th
 <h3>Connections</h3><ul>${cs.map(cItem).join('')||'<li class="tip">None yet.</li>'}</ul>`+(fc.length?`<h3>Findings</h3>`+fc.map(fitem).join(''):'');
   }else if(!o){const e=fd.filter(d=>d.sev===3).length,w=fd.filter(d=>d.sev===2).length;
    h+=`<h2>Design overview</h2><div class="stat"><div>${S.zones.length}<small>zones</small></div><div>${S.flows.length}<small>flows</small></div><div style="color:var(--err)">${e}<small>fails</small></div><div style="color:var(--warn)">${w}<small>warnings</small></div></div>
-<h3>How it works</h3><ul class="tip"><li>• Bands run from least trusted at the top to most restricted at the bottom. Edit them in the Tiers tab, and drag a zone into another band to change its trust.</li><li>• Firewalls sit between the bands they guard. Click one to see its zones.</li><li>• Arrows point from the side that starts the connection. Red arrows fail a design rule and amber ones warn.</li><li>• A zone can have its own inbound and outbound policy, an impact level, and the zones it controls (EDR, SIEM, RMM, identity).</li><li>• Add your own traffic types under Your traffic, with one or more ports each. Editing one updates every flow that uses it.</li><li>• Double-click a zone, or use Open hosts, to drill down to its hosts and the host-to-host connections behind each zone flow.</li><li>• Trace a zone to see everything an attacker there could reach, through network flows and agent control.</li><li>• Your work saves in this browser. Use Export to keep a copy, or PDF to save the current view with its findings.</li></ul>`+(fd.length?`<h3>Top findings</h3>`+fd.slice(0,4).map(fitem).join(''):'');
+<h3>How it works</h3><ul class="tip"><li>• Bands run from least trusted at the top to most restricted at the bottom. Edit them in the Tiers tab, and drag a zone into another band to change its trust.</li><li>• Firewalls sit between the bands they guard. Click one to see its zones.</li><li>• Arrows point from the side that starts the connection. Red arrows fail a design rule and amber ones warn.</li><li>• A zone can have its own inbound and outbound policy, an impact level, and the zones it controls (EDR, SIEM, RMM, identity).</li><li>• Add your own traffic types under Your traffic, with one or more ports each. Editing one updates every flow that uses it.</li><li>• Double-click a zone, or use Open hosts, to drill down to its hosts and the host-to-host connections behind each zone flow.</li><li>• Trace a zone to see everything an attacker there could reach, through network flows and agent control.</li><li>• Your work saves in this browser. Use Save to keep it in GitHub or as a file, or to download a PDF of the current view with its findings.</li></ul>`+(fd.length?`<h3>Top findings</h3>`+fd.slice(0,4).map(fitem).join(''):'');
   }else if(sel.k==='zone'){const z=o,p=z.pol,fz=fd.filter(d=>d.zone===z.id||FL(d.flow)?.from===z.id||FL(d.flow)?.to===z.id);
    h+=`<h2>Zone</h2><label>Name<input id="z-name" data-f="name" value="${esc(z.name)}"></label>
 <label>Role<select id="z-role" data-f="role">${opts(Object.entries(ROLES).map(([k,v])=>[k,v[0]]),z.role)}</select></label>
@@ -462,18 +462,26 @@ $('#b-arr').onclick=()=>{hv=null;change(tidy);fit()};
 $('#hv-back').onclick=closeHosts;
 const lblBtn=()=>$('#b-lbl').textContent='Labels: '+lbl;lblBtn();
 $('#b-lbl').onclick=()=>{lbl=lbl==='ports'?'names':lbl==='names'?'off':'ports';try{localStorage.setItem('zonemap.lbl',lbl)}catch(e){}lblBtn();renderCanvas()};
-$('#b-undo').onclick=undo;$('#b-redo').onclick=redo;
+
 $('#b-sam').onclick=()=>{change(()=>{const u=S.svcs;S=sample();S.svcs=u;tidy();sel=null;trace=htrace=null});fit()};
-const thBtn=()=>$('#b-theme').textContent='Theme: '+(document.documentElement.dataset.theme||'auto');thBtn();
+const TH_ICON={auto:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
+ light:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ dark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg>'};
+const thBtn=()=>{const t=document.documentElement.dataset.theme||'auto',b=$('#b-theme'),l='Theme: '+t+(t==='auto'?' (follows your system)':'');b.innerHTML=TH_ICON[t];b.title=l;b.setAttribute('aria-label',l)};thBtn();
 $('#b-theme').onclick=()=>{const r=document.documentElement,n={auto:'light',light:'dark',dark:'auto'}[r.dataset.theme||'auto'];if(n==='auto')delete r.dataset.theme;else r.dataset.theme=n;try{n==='auto'?localStorage.removeItem('zonemap.theme'):localStorage.setItem('zonemap.theme',n)}catch(e){}thBtn();renderCanvas()};
-$('#b-new').onclick=()=>{change(()=>{S=norm({svcs:S.svcs});sel=null;trace=htrace=null});flash('Blank canvas. Undo brings the last design back.')};
+$('#b-new').onclick=()=>{change(()=>{S=norm({svcs:S.svcs});sel=null;trace=htrace=null});flash('Blank canvas. Ctrl+Z brings the last design back.')};
 const M=$('#modal');
 $('#b-exp').onclick=()=>{$('#mt').textContent='Export design';$('#mmsg').textContent='JSON you can save, diff in git, or share. Paste it into Import to load it again.';$('#mx').value=JSON.stringify(S,null,2);$('#mcopy').hidden=false;$('#mload').hidden=true;M.hidden=false};
-$('#b-imp').onclick=()=>{$('#mt').textContent='Import design';$('#mmsg').textContent='Paste exported JSON. This replaces the current design (Undo brings it back).';$('#mx').value='';$('#mcopy').hidden=true;$('#mload').hidden=false;M.hidden=false;$('#mx').focus()};
+$('#b-imp').onclick=()=>{$('#mt').textContent='Import design';$('#mmsg').textContent='Paste exported JSON. This replaces the current design (Ctrl+Z brings it back).';$('#mx').value='';$('#mcopy').hidden=true;$('#mload').hidden=false;M.hidden=false;$('#mx').focus()};
 $('#mclose').onclick=()=>M.hidden=true;
 $('#mcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#mx').value);$('#mmsg').textContent='Copied.'}catch(e){$('#mx').select();$('#mmsg').textContent='Press Ctrl+C to copy the selected text.'}};
-$('#mload').onclick=()=>{try{const o=JSON.parse($('#mx').value);if(!Array.isArray(o.zones))throw 0;change(()=>{const u=S.svcs;S=norm(o);S.svcs.push(...u.filter(d=>!S.svcs.some(x=>x.id===d.id||x.n===d.n)));sel=null;trace=htrace=null});M.hidden=true;fit()}catch(e){$('#mmsg').textContent='That doesn\u2019t look like an exported design.'}};
+const loadDesign=o=>{if(!o||!Array.isArray(o.zones))throw 0;change(()=>{const u=S.svcs;S=norm(o);S.svcs.push(...u.filter(d=>!S.svcs.some(x=>x.id===d.id||x.n===d.n)));sel=null;trace=htrace=null});fit()};
+$('#mload').onclick=()=>{try{loadDesign(JSON.parse($('#mx').value));M.hidden=true}catch(e){$('#mmsg').textContent='That doesn\u2019t look like an exported design.'}};
+$('#b-openfile').onclick=()=>$('#file-in').click();
+$('#file-in').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{if(f.size>5e6)throw 0;loadDesign(JSON.parse(await f.text()));flash(`Opened ${f.name}. Ctrl+Z brings back what you had.`)}catch(x){flash('That file isn\u2019t a design saved from '+APP+'.')}};
 /* PDF export: the canvas drawn in light colours, rasterised, plus the findings as text. Written by hand, no library. */
+$('#b-dl').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`${APP_SLUG}-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1e4);flash('Design file downloaded.')};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const ptx=s=>String(s??'').replace(/→|⇄/g,'->').replace(/←/g,'<-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[^\x20-\x7e\xa0-\xff]/g,'?').replace(/[\\()]/g,'\\$&');
 const wrapT=(s,size,w)=>{const max=Math.max(8,Math.floor(w/(size*.53))),out=[];let l='';for(const x of String(s).split(/\s+/)){if(l&&(l+' '+x).length>max){out.push(l);l=x}else l=l?l+' '+x:x}if(l)out.push(l);return out};
@@ -535,7 +543,7 @@ async function buildPdf(){
 $('#b-pdf').onclick=async()=>{const b=$('#b-pdf');if(b.disabled)return;b.disabled=true;b.textContent='Making PDF\u2026';
  try{const blob=await buildPdf(),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=`${APP_SLUG}-${today()}.pdf`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1e4);flash('PDF saved.')}
  catch(e){console.error(e);flash('Couldn\u2019t build the PDF.')}
- finally{b.disabled=false;b.textContent='PDF'}};
+ finally{b.disabled=false;b.textContent='Download PDF'}};
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;
  if(e.key==='Escape'&&hv&&!pending&&!htrace&&!trace&&M.hidden){closeHosts();return}
  if(e.key==='Escape'){pending=null;trace=htrace=null;hint();M.hidden=true;draw()}
@@ -547,7 +555,7 @@ const load=()=>{try{const o=JSON.parse(localStorage.getItem('zonemap.v1'));retur
 S=load();if(!S){S=sample();tidy()}
 draw();requestAnimationFrame(fit);
 /* The small surface other scripts (github-ui.js) may use. */
-globalThis.Blastmap={APP,esc,today,get design(){return S},
+globalThis.Blastmap={APP,esc,today,flash,get design(){return S},
  replace(o){change(()=>{S=norm(o);sel=null;trace=htrace=null});fit()},
  edit(fn){change(()=>fn(S))}};
 }
