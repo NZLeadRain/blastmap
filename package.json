@@ -1,0 +1,11 @@
+{
+  "name": "blastmap",
+  "private": true,
+  "description": "Network segmentation designer: zones, trust tiers, firewalls, flows and design-rule checks.",
+  "scripts": {
+    "test": "node --test tests/engine.test.js",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "compare": "node tests/browser.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

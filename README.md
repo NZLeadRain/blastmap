@@ -1,2 +1,61 @@
-# blastmap
-Blastmap (alpha): a browser-based network segmentation designer. Place zones in trust tiers, put firewalls between them and draw flows. It checks the design against segmentation rules, traces attack paths, and exports a PDF. No build step and no backend.
+# Blastmap
+
+Blastmap (alpha): a browser-based network segmentation designer. Place zones in trust tiers, put
+firewalls between them and draw flows. It checks the design against segmentation rules, traces
+attack paths, and exports a PDF. No build step.
+
+Alpha software: features, rules and the saved format may still change.
+
+The product name lives in one place, `brand.js`.
+
+## Run it
+
+    npm run serve        # http://127.0.0.1:8000/
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | App page |
+| `brand.js` | Product name and release stage |
+| `theme.js` | Applies the saved light/dark choice before first paint |
+| `tokens.css` | Colours and design tokens, shared with the docs |
+| `styles.css` | App styles |
+| `engine.js` | Data model, traffic catalogue, design rules and the checker. No DOM; runs in the browser and in Node |
+| `app.js` | Canvas, panels, editing, export and PDF |
+| `fonts/` | Self-hosted Inter and JetBrains Mono (OFL) |
+| `docs/` | User guide. The rule reference, cross-reference and traffic tables are generated from `engine.js` |
+| `tests/` | Rule tests, fixtures and a headless-browser harness |
+
+## Security
+
+Both pages set a Content Security Policy: scripts, styles, fonts and requests are limited to the
+site itself, with no inline scripts. The app makes no third-party requests. Designs are stored in
+the browser (`localStorage`) and leave it only when you export them.
+
+## Tests
+
+    npm test             # rule engine tests (Node 22+)
+    UPDATE=1 npm test    # accept intended changes to the golden findings in tests/expected/
+
+`tests/fixtures/` holds the sample design, the current sample with an identity zone, and a coverage
+design that triggers every rule. `sample.json` and `coverage.json` are in the old (schema 1) format,
+so they also test upgrading saved designs.
+
+`tests/browser.mjs` drives headless Chromium against the dev server and prints the Findings tab:
+
+    node tests/browser.mjs /index.html tests/fixtures/coverage.json [--shot out.png]
+
+`tests/baseline-v1/` records the findings from before the rules were restructured, for reference.
+
+## Changing the rules
+
+Rules are in `RULES` in `engine.js`. Each has an `id` (stored in saved designs when switched off),
+a category, a severity, an optional `minSev`, an optional `waive`, an explanation and framework `refs`.
+Only add a reference after checking it against the framework text. If you rename or merge a rule,
+add the old id to `RENAMED`. If the saved format changes, bump `SCHEMA` and migrate in `norm()`.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). Bundled fonts (Inter, JetBrains Mono) are under the SIL Open Font
+Licence, see `fonts/`.

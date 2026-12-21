@@ -1,0 +1,57 @@
+{"sev":"Breach","rule":"Untrusted traffic lands in the DMZ","msg":"Internet reaches Users directly, skipping the DMZ"}
+{"sev":"Breach","rule":"Untrusted traffic lands in the DMZ","msg":"Partner reaches Databases directly, skipping the DMZ"}
+{"sev":"Breach","rule":"No any-port rules","msg":"VPN → Users allows any port"}
+{"sev":"Breach","rule":"No any-port rules","msg":"web-01 → app-02 allows any port"}
+{"sev":"Breach","rule":"Zone policies are respected","msg":"Partner isn't on Databases's inbound list"}
+{"sev":"Breach","rule":"Zone policies are respected","msg":"DMZ isn't on Databases's inbound list"}
+{"sev":"Breach","rule":"Zone policies are respected","msg":"Databases doesn't accept Veeam inbound"}
+{"sev":"Breach","rule":"Zone policies are respected","msg":"SIEM doesn't accept Wazuh enrol inbound"}
+{"sev":"Breach","rule":"Zone policies are respected","msg":"Plant shouldn't start any connections"}
+{"sev":"Breach","rule":"Zone policies are respected","msg":"Plant accepts no inbound connections"}
+{"sev":"Breach","rule":"Zone policies are respected","msg":"Apps isn't on Databases's outbound list"}
+{"sev":"Breach","rule":"Admin protocols only from management","msg":"SMB from Users into Identity"}
+{"sev":"Breach","rule":"Admin protocols only from management","msg":"RDP, Telnet from Users into Apps"}
+{"sev":"Breach","rule":"Admin protocols only from management","msg":"Agent push from SIEM into Management"}
+{"sev":"Warning","rule":"Control planes are out of reach of low-trust zones","msg":"From Partner an attacker can reach SIEM (3 hops), which controls agents in Users, Apps, DMZ"}
+{"sev":"Warning","rule":"Control planes are out of reach of low-trust zones","msg":"From DMZ an attacker can reach SIEM (1 hop), which controls agents in Users, Apps"}
+{"sev":"Warning","rule":"Control planes are out of reach of low-trust zones","msg":"From VPN an attacker can reach SIEM (2 hops), which controls agents in Users, Apps"}
+{"sev":"Warning","rule":"High-impact zones declare who may connect","msg":"Identity is high impact but accepts inbound from anyone. Set an inbound policy."}
+{"sev":"Warning","rule":"High-impact zones declare who may connect","msg":"Management is high impact but accepts inbound from anyone. Set an inbound policy."}
+{"sev":"Warning","rule":"Control planes are marked high impact","msg":"SIEM controls agents in 3 zones but isn't marked high impact"}
+{"sev":"Warning","rule":"One trust tier at a time","msg":"DMZ jumps 3 tiers to Databases"}
+{"sev":"Warning","rule":"One trust tier at a time","msg":"Apps jumps 2 tiers to Databases"}
+{"sev":"Warning","rule":"One trust tier at a time","msg":"Apps jumps 2 tiers to Management"}
+{"sev":"Warning","rule":"One trust tier at a time","msg":"Users jumps 2 tiers to Management"}
+{"sev":"Warning","rule":"Management zone stays closed","msg":"Users can start connections into Management"}
+{"sev":"Warning","rule":"Encrypt across trust boundaries","msg":"HTTP, SMTP crosses from Outside to Edge"}
+{"sev":"Warning","rule":"Encrypt across trust boundaries","msg":"SMTP crosses from Edge to Workplace"}
+{"sev":"Warning","rule":"Encrypt across trust boundaries","msg":"LDAP crosses from Workplace to Core"}
+{"sev":"Warning","rule":"Encrypt across trust boundaries","msg":"Syslog crosses from Workplace to Core"}
+{"sev":"Warning","rule":"Encrypt across trust boundaries","msg":"Syslog crosses from Workplace to Vault"}
+{"sev":"Warning","rule":"The most restricted tier does not reach the internet","msg":"Plant talks directly to Internet"}
+{"sev":"Warning","rule":"Every zone sits behind a firewall","msg":"Apps has flows but no enforcing firewall"}
+{"sev":"Warning","rule":"Host connections fit the zone flow","msg":"The Users → Apps zone flow doesn’t allow SQL Server for pc-01 → app-01"}
+{"sev":"Warning","rule":"Host connections fit the zone flow","msg":"The Users → Management zone flow doesn’t allow RDP for pc-02 → jump-01"}
+{"sev":"Warning","rule":"Host connections fit the zone flow","msg":"The DMZ → Apps zone flow doesn’t allow Any for web-01 → app-02"}
+{"sev":"Warning","rule":"Limit admin protocols between hosts in a zone","msg":"SMB, RDP from pc-01 to pc-02 inside Users"}
+{"sev":"Warning","rule":"Limit admin protocols between hosts in a zone","msg":"SSH from app-01 to app-02 inside Apps"}
+{"sev":"Note","rule":"Know where high-impact listeners are exposed","msg":"Databases listens to Partner on 1433/tcp"}
+{"sev":"Note","rule":"Know where high-impact listeners are exposed","msg":"Databases listens to DMZ on 1433/tcp"}
+{"sev":"Note","rule":"Know where high-impact listeners are exposed","msg":"Databases listens to VPN on 1433/tcp"}
+{"sev":"Note","rule":"Avoid two-way trust","msg":"Users and Internet each start connections to the other"}
+{"sev":"Note","rule":"Avoid two-way trust","msg":"Management and Apps each start connections to the other"}
+{"sev":"Note","rule":"Avoid two-way trust","msg":"Databases and Apps each start connections to the other"}
+{"sev":"Note","rule":"Zone flows only allow what hosts use","msg":"Internet → DMZ allows HTTPS, HTTP but no host connection uses it"}
+{"sev":"Note","rule":"Zone flows only allow what hosts use","msg":"DMZ → Apps allows HTTPS, SMTP but no host connection uses it"}
+{"sev":"Note","rule":"Zone flows only allow what hosts use","msg":"Users → Identity allows SMB, DNS but no host connection uses it"}
+{"sev":"Note","rule":"Zone flows only allow what hosts use","msg":"Users → Apps allows RDP, Telnet but no host connection uses it"}
+{"sev":"Note","rule":"Zone flows only allow what hosts use","msg":"Users → Management allows HTTPS but no host connection uses it"}
+{"sev":"Note","rule":"Zone flows only allow what hosts use","msg":"Management → Apps allows RDP but no host connection uses it"}
+{"sev":"Note","rule":"Scope zone flows to hosts","msg":"Internet → Users reaches every host in Users (2), with no host connections mapped"}
+{"sev":"Note","rule":"Scope zone flows to hosts","msg":"VPN → Users reaches every host in Users (2), with no host connections mapped"}
+{"sev":"Note","rule":"Scope zone flows to hosts","msg":"Apps → Management reaches every host in Management (1), with no host connections mapped"}
+{"sev":"Note","rule":"Scope zone flows to hosts","msg":"SIEM → Management reaches every host in Management (1), with no host connections mapped"}
+{"sev":"Note","rule":"Scope zone flows to hosts","msg":"Apps → Users reaches every host in Users (2), with no host connections mapped"}
+{"sev":"Note","rule":"Scope zone flows to hosts","msg":"Management → Identity reaches every host in Identity (1), with no host connections mapped"}
+{"sev":"Note","rule":"Scope zone flows to hosts","msg":"Databases → Apps reaches every host in Apps (2), with no host connections mapped"}
+{"sev":"Note","rule":"Every flow has a business reason","msg":"Internet → Users has no purpose recorded"}

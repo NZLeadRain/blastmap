@@ -1,0 +1,808 @@
+{
+ "tiers": [
+  {
+   "id": "a",
+   "name": "Outside",
+   "c": "red"
+  },
+  {
+   "id": "b",
+   "name": "Edge",
+   "c": "amber"
+  },
+  {
+   "id": "c",
+   "name": "Workplace",
+   "c": "blue"
+  },
+  {
+   "id": "d",
+   "name": "Core",
+   "c": "teal"
+  },
+  {
+   "id": "e",
+   "name": "Vault",
+   "c": "purple"
+  }
+ ],
+ "zones": [
+  {
+   "id": "inet",
+   "name": "Internet",
+   "role": "internet",
+   "tier": "a",
+   "fw": "",
+   "hosts": []
+  },
+  {
+   "id": "partner",
+   "name": "Partner",
+   "role": "partner",
+   "tier": "a",
+   "fw": "fw1",
+   "hosts": []
+  },
+  {
+   "id": "dmz",
+   "name": "DMZ",
+   "role": "dmz",
+   "tier": "b",
+   "fw": "fw1",
+   "hosts": [
+    {
+     "id": "relay",
+     "name": "mail-relay",
+     "ip": "",
+     "notes": ""
+    },
+    {
+     "id": "web",
+     "name": "web-01",
+     "ip": "",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "vpn",
+   "name": "VPN",
+   "role": "remote",
+   "tier": "b",
+   "fw": "fw1",
+   "hosts": []
+  },
+  {
+   "id": "users",
+   "name": "Users",
+   "role": "users",
+   "tier": "c",
+   "fw": "fw1",
+   "hosts": [
+    {
+     "id": "pc1",
+     "name": "pc-01",
+     "ip": "",
+     "notes": ""
+    },
+    {
+     "id": "pc2",
+     "name": "pc-02",
+     "ip": "",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "name": "Apps",
+   "role": "servers",
+   "tier": "c",
+   "fw": "",
+   "hosts": [
+    {
+     "id": "a1",
+     "name": "app-01",
+     "ip": "",
+     "notes": ""
+    },
+    {
+     "id": "a2",
+     "name": "app-02",
+     "ip": "",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "idm",
+   "name": "Identity",
+   "role": "servers",
+   "tier": "d",
+   "fw": "fw1",
+   "hosts": [
+    {
+     "id": "dc1",
+     "name": "dc-01",
+     "ip": "",
+     "notes": ""
+    }
+   ],
+   "impact": "high"
+  },
+  {
+   "id": "siem",
+   "name": "SIEM",
+   "role": "security",
+   "tier": "d",
+   "fw": "fw1",
+   "hosts": [],
+   "ctl": [
+    "users",
+    "apps",
+    "dmz"
+   ],
+   "pol": {
+    "in": "list",
+    "inFrom": [
+     "users",
+     "apps",
+     "dmz"
+    ],
+    "inPorts": "1514/tcp, 514/udp",
+    "out": "any",
+    "outTo": [],
+    "outPorts": ""
+   }
+  },
+  {
+   "id": "db",
+   "name": "Databases",
+   "role": "data",
+   "tier": "e",
+   "fw": "fw1",
+   "hosts": [],
+   "impact": "high",
+   "pol": {
+    "in": "list",
+    "inFrom": [
+     "apps",
+     "vpn"
+    ],
+    "inPorts": "1433/tcp",
+    "out": "list",
+    "outTo": [
+     "inet"
+    ],
+    "outPorts": "443/tcp"
+   }
+  },
+  {
+   "id": "mgmt",
+   "name": "Management",
+   "role": "mgmt",
+   "tier": "e",
+   "fw": "fw1",
+   "hosts": [
+    {
+     "id": "jmp",
+     "name": "jump-01",
+     "ip": "",
+     "notes": ""
+    }
+   ],
+   "impact": "high"
+  },
+  {
+   "id": "ot",
+   "name": "Plant",
+   "role": "ot",
+   "tier": "e",
+   "fw": "fw1",
+   "hosts": [],
+   "pol": {
+    "in": "none",
+    "inFrom": [],
+    "inPorts": "",
+    "out": "none",
+    "outTo": [],
+    "outPorts": ""
+   }
+  }
+ ],
+ "flows": [
+  {
+   "id": "f1",
+   "from": "inet",
+   "to": "dmz",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    },
+    {
+     "n": "HTTP",
+     "p": "tcp",
+     "port": "80"
+    },
+    {
+     "n": "SMTP",
+     "p": "tcp",
+     "port": "25"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f2",
+   "from": "inet",
+   "to": "users",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "f3",
+   "from": "partner",
+   "to": "db",
+   "svc": [
+    {
+     "n": "SQL Server",
+     "p": "tcp",
+     "port": "1433"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f4",
+   "from": "inet",
+   "to": "vpn",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f5",
+   "from": "dmz",
+   "to": "apps",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    },
+    {
+     "n": "SMTP",
+     "p": "tcp",
+     "port": "25"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f6",
+   "from": "dmz",
+   "to": "db",
+   "svc": [
+    {
+     "n": "SQL Server",
+     "p": "tcp",
+     "port": "1433"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f7",
+   "from": "vpn",
+   "to": "db",
+   "svc": [
+    {
+     "n": "SQL Server",
+     "p": "tcp",
+     "port": "1433"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f8",
+   "from": "vpn",
+   "to": "users",
+   "svc": [
+    {
+     "n": "Any",
+     "p": "any",
+     "port": "any"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f9",
+   "from": "users",
+   "to": "idm",
+   "svc": [
+    {
+     "n": "LDAP",
+     "p": "tcp",
+     "port": "389"
+    },
+    {
+     "n": "Kerberos",
+     "p": "tcp",
+     "port": "88"
+    },
+    {
+     "n": "SMB",
+     "p": "tcp",
+     "port": "445"
+    },
+    {
+     "n": "DNS",
+     "p": "udp",
+     "port": "53"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f10",
+   "from": "users",
+   "to": "apps",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    },
+    {
+     "n": "RDP",
+     "p": "tcp",
+     "port": "3389"
+    },
+    {
+     "n": "Telnet",
+     "p": "tcp",
+     "port": "23"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f11",
+   "from": "users",
+   "to": "inet",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    },
+    {
+     "n": "DNS",
+     "p": "udp",
+     "port": "53"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f12",
+   "from": "apps",
+   "to": "db",
+   "svc": [
+    {
+     "n": "SQL Server",
+     "p": "tcp",
+     "port": "1433"
+    },
+    {
+     "n": "Veeam",
+     "p": "tcp",
+     "port": "9392",
+     "ref": "u1"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f13",
+   "from": "apps",
+   "to": "siem",
+   "svc": [
+    {
+     "n": "Wazuh agent",
+     "p": "tcp",
+     "port": "1514"
+    },
+    {
+     "n": "Wazuh enrol",
+     "p": "tcp",
+     "port": "1515"
+    },
+    {
+     "n": "Syslog",
+     "p": "udp",
+     "port": "514"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f14",
+   "from": "users",
+   "to": "siem",
+   "svc": [
+    {
+     "n": "Wazuh agent",
+     "p": "tcp",
+     "port": "1514"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f15",
+   "from": "dmz",
+   "to": "siem",
+   "svc": [
+    {
+     "n": "Wazuh agent",
+     "p": "tcp",
+     "port": "1514"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f16",
+   "from": "apps",
+   "to": "mgmt",
+   "svc": [
+    {
+     "n": "Syslog",
+     "p": "udp",
+     "port": "514"
+    },
+    {
+     "n": "NTP",
+     "p": "udp",
+     "port": "123"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f17",
+   "from": "users",
+   "to": "mgmt",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f18",
+   "from": "siem",
+   "to": "mgmt",
+   "svc": [
+    {
+     "n": "Agent push",
+     "p": "tcp",
+     "port": "8443",
+     "ref": "u2"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f19",
+   "from": "apps",
+   "to": "users",
+   "svc": [
+    {
+     "n": "Legacy app",
+     "p": "tcp",
+     "port": "7000",
+     "ref": "u3"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f20",
+   "from": "mgmt",
+   "to": "apps",
+   "svc": [
+    {
+     "n": "SSH",
+     "p": "tcp",
+     "port": "22"
+    },
+    {
+     "n": "RDP",
+     "p": "tcp",
+     "port": "3389"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f21",
+   "from": "mgmt",
+   "to": "idm",
+   "svc": [
+    {
+     "n": "RDP",
+     "p": "tcp",
+     "port": "3389"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f22",
+   "from": "mgmt",
+   "to": "inet",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f23",
+   "from": "db",
+   "to": "inet",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f24",
+   "from": "ot",
+   "to": "inet",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f25",
+   "from": "idm",
+   "to": "ot",
+   "svc": [
+    {
+     "n": "Custom 5555",
+     "p": "tcp",
+     "port": "5555"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f26",
+   "from": "db",
+   "to": "apps",
+   "svc": [
+    {
+     "n": "SQL Server",
+     "p": "tcp",
+     "port": "1433"
+    }
+   ],
+   "why": "reason"
+  },
+  {
+   "id": "f27",
+   "from": "siem",
+   "to": "inet",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    }
+   ],
+   "why": "reason"
+  }
+ ],
+ "conns": [
+  {
+   "id": "c1",
+   "from": "inet",
+   "to": "relay",
+   "svc": [
+    {
+     "n": "SMTP",
+     "p": "tcp",
+     "port": "25"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "c2",
+   "from": "pc1",
+   "to": "pc2",
+   "svc": [
+    {
+     "n": "SMB",
+     "p": "tcp",
+     "port": "445"
+    },
+    {
+     "n": "RDP",
+     "p": "tcp",
+     "port": "3389"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "c3",
+   "from": "a1",
+   "to": "a2",
+   "svc": [
+    {
+     "n": "SSH",
+     "p": "tcp",
+     "port": "22"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "c4",
+   "from": "pc1",
+   "to": "dc1",
+   "svc": [
+    {
+     "n": "LDAP",
+     "p": "tcp",
+     "port": "389"
+    },
+    {
+     "n": "Kerberos",
+     "p": "tcp",
+     "port": "88"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "c5",
+   "from": "pc1",
+   "to": "a1",
+   "svc": [
+    {
+     "n": "HTTPS",
+     "p": "tcp",
+     "port": "443"
+    },
+    {
+     "n": "SQL Server",
+     "p": "tcp",
+     "port": "1433"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "c6",
+   "from": "jmp",
+   "to": "a1",
+   "svc": [
+    {
+     "n": "SSH",
+     "p": "tcp",
+     "port": "22"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "c7",
+   "from": "pc2",
+   "to": "jmp",
+   "svc": [
+    {
+     "n": "RDP",
+     "p": "tcp",
+     "port": "3389"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "c8",
+   "from": "jmp",
+   "to": "jmp",
+   "svc": [
+    {
+     "n": "SSH",
+     "p": "tcp",
+     "port": "22"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "c9",
+   "from": "web",
+   "to": "a2",
+   "svc": [
+    {
+     "n": "Any",
+     "p": "any",
+     "port": "any"
+    }
+   ],
+   "why": ""
+  }
+ ],
+ "svcs": [
+  {
+   "id": "u1",
+   "n": "Veeam",
+   "ports": "9392/tcp",
+   "admin": false,
+   "clear": false,
+   "log": false
+  },
+  {
+   "id": "u2",
+   "n": "Agent push",
+   "ports": "8443/tcp",
+   "admin": true,
+   "clear": false,
+   "log": true
+  },
+  {
+   "id": "u3",
+   "n": "Legacy app",
+   "ports": "7000/tcp",
+   "admin": false,
+   "clear": true,
+   "log": false
+  }
+ ],
+ "fws": [
+  {
+   "id": "fw1",
+   "name": "FW-1",
+   "notes": ""
+  }
+ ],
+ "off": {},
+ "peer": true
+}

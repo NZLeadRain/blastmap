@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blastmap</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<script src="brand.js"></script>
+<script src="theme.js"></script>
+</head>
+<body>
+<header>
+<h1 id="app-name">Blastmap</h1><span class="stage" data-stage title="Work in progress: features, rules and the saved format may still change">Alpha</span>
+<nav>
+<button id="b-zone">Add zone</button><button id="b-fw">Add firewall</button><button id="b-arr">Tidy layout</button><button id="b-lbl">Labels: ports</button><button id="b-undo">Undo</button><button id="b-redo">Redo</button><button id="b-exp">Export</button><button id="b-pdf">PDF</button><button id="b-imp">Import</button><button id="b-sam">Sample</button><button id="b-new">Blank</button><button id="b-theme" title="Switch between following your system, light and dark">Theme: auto</button>
+</nav>
+<a class="help" href="docs/" target="_blank" rel="noopener">Help</a>
+</header>
+<main>
+<aside id="pal"><h2>Traffic</h2><p class="tip">Drag a service onto a zone, then click the zone it goes to. Drop it on an arrow to add it there. Drag a zone into another band to change its trust.</p><h3>Your traffic</h3><div id="usvcs" class="svcs"></div><button id="u-add">New traffic type</button><h3>Standard</h3><div id="svcs" class="svcs"></div></aside>
+<section id="stage">
+<svg id="c" xmlns="http://www.w3.org/2000/svg"><defs>
+<marker id="m-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--fok)"/></marker>
+<marker id="m-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--fok)"/></marker>
+<marker id="m-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--warn)"/></marker>
+<marker id="m-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--err)"/></marker>
+<marker id="m-sel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--cobt)"/></marker>
+<marker id="m-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--c-purple)"/></marker>
+</defs><g id="w"></g></svg>
+<div id="hint" hidden></div>
+<div id="crumb" hidden><button id="hv-back">← All zones</button><span id="hv-name"></span></div>
+<div id="zoom"><button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">−</button><button id="z-fit">Fit</button></div>
+</section>
+<aside id="side"><div class="tabs"><button data-tab="ins">Inspect</button><button data-tab="find">Findings <span id="fc"></span></button><button data-tab="tiers">Tiers</button><button data-tab="rules">Rules</button></div><div id="pane"></div></aside>
+</main>
+<div id="modal" hidden><div class="box"><h2 id="mt"></h2><p class="tip" id="mmsg"></p><textarea id="mx" spellcheck="false"></textarea><div class="row"><button id="mcopy" class="pri">Copy</button><button id="mload" class="pri">Load</button><button id="mclose">Close</button></div></div></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body></html>

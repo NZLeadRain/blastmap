@@ -1,0 +1,98 @@
+[
+ {
+  "sev": "Fail",
+  "rule": "any",
+  "at": "fpl0awg",
+  "msg": "Remote access → Staff allows any port"
+ },
+ {
+  "sev": "Fail",
+  "rule": "admin",
+  "at": "f6g79ff",
+  "msg": "RDP from Staff into App servers"
+ },
+ {
+  "sev": "Warn",
+  "rule": "skip",
+  "at": "fvy60qm",
+  "msg": "Web DMZ jumps 2 tiers to Databases"
+ },
+ {
+  "sev": "Warn",
+  "rule": "egress",
+  "at": "fbka0nn",
+  "msg": "Databases connects straight out to Internet"
+ },
+ {
+  "sev": "Warn",
+  "rule": "ctlpath",
+  "at": "dmz",
+  "msg": "From Web DMZ an attacker can reach Monitoring (1 hop), which controls Staff, App servers, Databases, Identity; and Identity (2 hops), which controls Staff, App servers, Databases"
+ },
+ {
+  "sev": "Warn",
+  "rule": "ctlpath",
+  "at": "vpn",
+  "msg": "From Remote access an attacker can reach Identity (2 hops), which controls Staff, App servers, Databases; and Monitoring (2 hops), which controls Staff, App servers, Databases, Identity"
+ },
+ {
+  "sev": "Warn",
+  "rule": "lateral",
+  "at": "c1lxdnd",
+  "msg": "SMB from app-01 to app-02 inside App servers"
+ },
+ {
+  "sev": "Advice",
+  "rule": "skip",
+  "at": "ff8pygi",
+  "msg": "Web DMZ jumps 2 tiers to Monitoring (explicitly allowed by Monitoring’s inbound policy)"
+ },
+ {
+  "sev": "Advice",
+  "rule": "egress",
+  "at": "frtg4jc",
+  "msg": "Monitoring connects straight out to Internet (explicitly allowed by Monitoring’s outbound policy)"
+ },
+ {
+  "sev": "Advice",
+  "rule": "clear",
+  "at": "fayyz48",
+  "msg": "HTTP crosses in cleartext from Untrusted to Semi-trusted (DMZ)"
+ },
+ {
+  "sev": "Advice",
+  "rule": "why",
+  "at": "fvy60qm",
+  "msg": "Web DMZ → Databases has no reason recorded"
+ },
+ {
+  "sev": "Advice",
+  "rule": "exposed",
+  "at": "ff8pygi",
+  "msg": "Monitoring listens to Web DMZ on 1514/tcp"
+ },
+ {
+  "sev": "Advice",
+  "rule": "unused",
+  "at": "fayyz48",
+  "msg": "Internet → Web DMZ allows HTTP but no host connection uses it"
+ },
+ {
+  "sev": "Advice",
+  "rule": "unused",
+  "at": "fmc104p",
+  "msg": "Management → App servers allows WinRM but no host connection uses it"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "fvy60qm",
+  "msg": "Web DMZ → Databases reaches every host in Databases (1), with no host connections mapped"
+ },
+ {
+  "sev": "Advice",
+  "rule": "scope",
+  "at": "f6g79ff",
+  "msg": "Staff → App servers reaches every host in App servers (2), with no host connections mapped"
+ }
+]
